@@ -3,7 +3,7 @@ Welcome to the DBeast Monitor for Elastic Stack – a powerful open-source platf
 
 This platform provides a powerful UI for monitoring, analyzing, and optimizing of your Elastic Stack components - Elasticsearch, Logstash, and Kibana. This application supports the monitoring of one or more clusters. Most of the data used for the analytics is delivered by Beats and Logstash and stored in Elasticsearch. You can use your production Elasticsearch cluster as the data storage, but we strongly recommend using a dedicated monitoring cluster.
 
-## [Documentation](#documentation)
+## Documentation
 This wiki contains additional and more in-depth information on some topics. See the sidebar for listing of all available pages.
 
 ## Key features
