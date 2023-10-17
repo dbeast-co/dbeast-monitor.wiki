@@ -8,5 +8,8 @@ DBeast monitor home page
   * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#elasticsearch-configuration)
   * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#logstash-configuration)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#mackend-setup)
+  * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#grafana-configuration)
+
+- [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
