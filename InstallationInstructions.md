@@ -131,6 +131,7 @@ Note: The backend requires Java version 8 or higher.
         `./dbeast-monitor.bat`
 
 # Grafana configuration
+
 ## Grafana folders
    - For the Linux package manager users (yum, apt): Configuration folder - /etc/grafana Plugins folder -
    /var/lib/grafana/plugins

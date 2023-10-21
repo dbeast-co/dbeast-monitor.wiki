@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="in"
+                  name="UserGuide" start-page="AddNewCluster.md">
+
+    <toc-element topic="_Sidebar.md"/>
+    <toc-element topic="_Footer.md"/>
+    <toc-element topic="InstallationInstructions.md"/>
+    <toc-element topic="Home.md"/>
+    <toc-element topic="Dashboards.md"/>
+    <toc-element topic="AddNewCluster.md"/>
+</instance-profile>
