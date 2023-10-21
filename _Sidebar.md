@@ -13,3 +13,7 @@ DBeast monitor home page
 - [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
+  * [Cluster monitoring](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#grafana-configuration#cluster-monitoring-dashboard)
+  * [Index patterns overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-index-patterns-overview)
+  * [Shards overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
+  * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
