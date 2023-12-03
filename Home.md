@@ -8,13 +8,16 @@ This wiki contains additional and more in-depth information on some topics. See 
 
 ## Key features
 DBeast monitor supports monitoring for multiple clusters. Right now, for each cluster, we have the following monitoring options:
-1.	Elastic stack monitoring
-2.	Logstash overview monitoring
-3.	Logstash instance monitoring
-4.	Logstash pipeline monitoring
-5.	Index level monitoring
-6.	Shards level monitoring
-7.	Machine Learning Jobs monitoring
+1. Elastic stack monitoring
+2. Host overview monitoring
+3. Logstash overview monitoring
+4. Logstash instance monitoring
+5. Logstash pipeline monitoring
+6. Elasticsearch ingest pipelines overview monitoring
+7. Elasticsearch ingest pipeline monitoring
+8. Index level monitoring
+9. Shards level monitoring
+10. Machine Learning Jobs monitoring
 
 ##  Why call it a platform?
 We use every effort to develop the utmost flexible solution for adding your own customized dashboards based on the existing or additional data.
@@ -26,7 +29,7 @@ We use every effort to develop the utmost flexible solution for adding your own 
 2.	Monitoring cluster – Dedicated cluster for storing the required data. You can use your monitored cluster also as a monitoring cluster; therefore, this component is not mandatory but strongly recommended.
 3.	Grafana – Visualization UI application – This is the place for all analytics dashboards.
 ## Requirements
-- Grafana 9x
+- Grafana 9.5+
 - Java 8+
 - Logstash 8.1+
 - Elasticsearch 8+

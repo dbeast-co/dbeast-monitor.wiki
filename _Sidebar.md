@@ -7,6 +7,7 @@ DBeast monitor home page
   * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#installation-files)
   * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#elasticsearch-configuration)
   * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#logstash-configuration)
+  * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#grafana-configuration)
 
@@ -14,6 +15,7 @@ DBeast monitor home page
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
   * [Cluster monitoring](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#cluster-monitoring-dashboard)
-  * [Index patterns overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-index-patterns-overview)
+  * [Index overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-index-patterns-overview)
   * [Shards overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
+  * [Elasticsearch ingest pipelines overview]((https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-shards-overview-dashboard))

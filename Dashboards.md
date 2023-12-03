@@ -29,18 +29,20 @@ To open the Monitor menu, click the Monitor types button.
 
 The Monitor menu contains the list of the links to the monitoring dashboards:
 
-- [Cluster monitoring](#cluster-monitoring-dashboard) – The dashboard for the Stack stats overview, such as cluster
+- [Elastic Stack monitoring](#elastic-stack-monitoring-dashboard) – The dashboard for the Stack stats overview, such as cluster
   health, Elasticsearch nodes stats, Logstash instances stats, etc.
-- [Index patterns overview](#elasticsearch-index-patterns-overview) – The dashboard contains the List of the indices
+- [Elasticsearch Index overview](#elasticsearch-index-overview) – The dashboard contains the List of the indices
   grouped by name pattern with stats, such as size, ingest rate, etc.
-- [Shards overview](#shards-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
+- [Elasticsearch Shards overview](#elasticsearch-shards-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
+  shard per node ingest/search etc.
+- [Elasticsearch Ingest pipelines overview](#elasticsearch-shards-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
   shard per node ingest/search etc.
 - [Logstash overview](#logstash-overview-dashboard) – The dashboard contains Logstash instances stats overview, such
   as errors in the pipelines per instance or per pipeline, exceptions, etc.
 - ML Jobs Analytics – This dashboard contains the Machine Learning jobs stats, such as memory usage, ML nodes stats,
   etc.
 
-## Cluster monitoring dashboard
+## Elastic Stack monitoring dashboard
 
 The “Cluster monitoring” dashboard is usable for general stack components overview.
 Most of the dashboard panels receive the data in real-time from the cluster APIs.
@@ -48,11 +50,13 @@ Most of the dashboard panels receive the data in real-time from the cluster APIs
 ![./img/dashboards/ElasticStackMonitoringDashboardMain.jpg](./img/dashboards/ElasticStackMonitoringDashboardMain.jpg)
 
 The dashboard contains:
-• Cluster health
-• Ingest and search rates
-• Elasticsearch node stats
-• Logstash and Kibana instances stats
-• Shard’s allocation stats
+- [Cluster health](#elastic-stack-monitoring-dashboard)
+- [Ingest and search rates](#ingest-and-search-rates)
+- [Elasticsearch node stats](#elasticsearch-node-stats)
+- [Logstash and Kibana instances stats](#logstash-and-kibana-instances-stats)
+- [Shard’s allocation stats](#shards-allocation-stats)
+- [Elasticsearch logs](#elasticsearch-logs)
+
 
 ### Ingest and search rates
 This dashboard allows you to view the ingest and search rates based on the data shipped by the Monitoring Logstash.
@@ -63,8 +67,11 @@ This dashboard allows you to view the ingest and search rates based on the data 
 
 This dashboard allows you to view the node stats grouped by the node role. If the node is assigned two or more roles,
 this is displayed in multiple tables. This part of the dashboard receives the data directly from your node stats APIs.
+From the Nodes stats panel, you can open a new [dashboard with the particular Node Analytics](#host-overview) by clicking on the
+"Node name".
 
-![./img/dashboards/ElasticStackMonitoringDashboardMain.jpg](./img/dashboards/ElasticStackMonitoringDashboardMain.jpg)
+
+![./img/dashboards/ClusterMonitoring-nodes-stats.jpg](./img/dashboards/ClusterMonitoring-nodes-stats.jpg)
 
 ### Logstash and Kibana instances stats
 This part of the dashboard allows you to view the Logstash and Kibana stats. The Logstash data is received from the
@@ -75,7 +82,58 @@ Instance name.
 
 ![./img/dashboards/ClusterMonitoring-LsAndKibana-nodes-stats.jpg](./img/dashboards/ClusterMonitoring-LsAndKibana.jpg)
 
-## Elasticsearch index patterns overview
+### Shards allocation stats
+This part of the dashboard allows you to view data allocation stats like data relocation and custom cluster settings.
+
+![./img/dashboards/ClusterMonitoring-DataAllocation.jpg](./img/dashboards/ClusterMonitoring-DataAllocation.jpg)
+
+### Elasticsearch logs
+This part of the dashboard allows you to view the Elasticsearch logs.
+
+![./img/dashboards/ClusterMonitoring-ElasticsearchLogs.jpg](./img/dashboards/ClusterMonitoring-ElasticsearchLogs.jpg)
+
+## Host overview
+The “Host overview” dashboard is a main dashboard for the Elasticsearch instance overview.
+
+![./img/dashboards/HostOverviewDashboard.jpg](./img/dashboards/HostOverviewDashboard.jpg)
+
+The dashboard contains:
+- [Node stats](#node-stats)
+- [Server level stats](#server-level-stats)
+- [Node level stats](#node-level-stats)
+- [Shard level stats](#shard-level-stats)
+- [Elasticsearch logs](#elasticsearch-logs-1)
+
+### Node stats
+This part of the dashboard allows you to view the Node stats, like: Number of indices, number of shard, docs count, etc.
+
+![./img/dashboards/HostOverviewDashboard.jpg](./img/dashboards/HostOverviewDashboard.jpg)
+
+
+### Server level stats
+This part of the dashboard allows you to view the Server level metrics, like: CPU and RAM utilization, network stat, diskIO, etc.
+
+![./img/dashboards/HostOverviewDashboard-ServerLevel.jpg](./img/dashboards/HostOverviewDashboard-ServerLevel.jpg)
+
+### Node level stats
+This part of the dashboard allows you to view the Server level metrics, like: Ingest rate and latency, Heap usage, GC count etc.
+
+![./img/dashboards/HostOverviewDashboard-NodeLevel.jpg](./img/dashboards/HostOverviewDashboard-NodeLevel.jpg)
+
+### Shard level stats
+This part of the dashboard allows you to view the Shards level metrics, like: Ingest rate, query latency, etc.
+
+![./img/dashboards/HostOverviewDashboard-ShardsLevel.jpg](./img/dashboards/HostOverviewDashboard-ShardsLevel.jpg)
+
+
+### Elasticsearch logs
+This part of the dashboard allows you to view the Elasticsearch logs
+
+![./img/dashboards/ClusterMonitoring-ElasticsearchLogs.jpg](./img/dashboards/ClusterMonitoring-ElasticsearchLogs.jpg)
+
+
+
+## Elasticsearch index overview
 
 This dashboard allows you to view information about the indices grouped by index pattern.
 For example, if you have two indices, “foo-2023.01.01” and “foo-2023.01.02” you will see them as one index pattern
@@ -84,7 +142,7 @@ current ingest and search rates, etc.
 
 ![./img/dashboards/ElasticsearchIndexPatternsOverview.jpg](./img/dashboards/ElasticsearchIndexPatternsOverview.jpg)
 
-## Shards overview dashboard
+## Elasticsearch Shards overview dashboard
 
 This dashboard allows you to view information about the shards of Elasticsearch, like Ingest/search rates and latencies.
 This dashboard consists of two parts:

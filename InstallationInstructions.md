@@ -7,8 +7,9 @@ The application package contains several parts:
 - Application plugin for the Grafana OSS application
 - Elasticsearch new cluster definition panel for the Grafana OSS application
 - Backend application used for cluster management (adding or removing)
-- Elasticsearch configurations: files with index templates for indexing analytics data
+- Elasticsearch configurations: Files with index templates for indexing analytics data
 - Logstash configuration: Files with pipelines for data shipment
+- Beats configuration: File with Beats configuration update
 
 ## Elasticsearch configuration
 
@@ -39,8 +40,8 @@ The application package contains several parts:
 
       ![./img/overview/UserPasswordUpdateAllInOne.jpg](./img/installation_guide/UserPasswordUpdateAllInOne.jpg)
 
-**Note: This step is not mandatory; you can use any other user with relevant permissions (for example, an elastic user).
-**
+    **Note: This step is not mandatory; you can use any other user with relevant permissions (for example, an elastic user).**
+
 
 - Copy the component templates from the **_all-components.json_** file to the Kibana "Dev Tools" and ingest them.
 - Copy the index templates from the **_all-templates.json_** file to the Kibana "Dev Tools" and ingest them.
@@ -77,7 +78,7 @@ The application package contains several parts:
 
      ![./img/overview/ChangeLogstashMetricsIP.jpg](./img/installation_guide/ChangeLogstashMetricsIP.jpg)
 
-   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
+   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, **_dbeast-mon-es-enrich_queue-metrics.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
 
      ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
 
@@ -85,7 +86,7 @@ The application package contains several parts:
    folders.
 4. Add the pipeline definitions to the **_pipelines.yml_** file in the Logstash configuration folder.
 
-   Note: You can copy it from the provided example file **_pipeline_each_logstash.yml_**. Check and update the pipeline
+   **Note: You can copy it from the provided example file **_pipeline_each_logstash.yml_**. Check and update the pipeline
    configuration files path. You can use dedicated folder inside the configuration folder for the monitoring pipelines
    separation. For example:
    
@@ -98,17 +99,66 @@ The application package contains several parts:
    You can copy it from the provided example file pipeline_monitoring.yml.
 8. Run the Logstash.
    You can check if all operational data exists by running the cat indices request from the Kibana “Dev Tools”.
-   Note: The dbeast-es-shards* indices can appear after 5 minutes! If you do not see the dbeast-logstash-logs-*** index,
+   **Note: The dbeast-es-shards* indices can appear after 5 minutes! If you do not see the dbeast-logstash-logs-*** index,
    it means that the path, that you defined for the Logstash logs is incorrect, or the Logstash did not catch the
    pipeline.
 
-   `GET _cat/indices/dbeast*`
 
-     ![./img/overview/CheckIsOperationalIndicesCreated.jpg](./img/installation_guide/CheckIsOperationalIndicesCreated.jpg)
+   ```GET _cat/indices/dbeast*```
+
+
+![./img/overview/CheckIsOperationalIndicesCreated.jpg](./img/installation_guide/CheckIsOperationalIndicesCreated.jpg)
+
+# Beats setup
+
+**Note: You can leverage your existing Metricbeats and Filebeats deployments. However, you'll need to incorporate 'elasticsearch.cluster.id' into their configurations.** 
+
+## Metricbeat:
+Metricbeat documentation can be found in the following link:
+
+[https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html)
+
+Enable Elasticsearch-xpack
+
+`metricbeat modules enable elasticsearch-xpack`
+
+Setup cluster id in the processors block:
+
+```
+processors:
+  - add_fields:
+    target: elasticsearch
+    fields:
+      cluster.id: <CLUSTER_ID>
+```
+
+For the Linux users - Uncomment diskio option in the System modules
+
+![./img/overview/BeatsInstallation.jpg](./img/installation_guide/BeatsInstallation.jpg)
+
+## Filebeat
+Filebeat documentation can be found in the following link:
+
+[https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html)
+
+Enable Elasticsearch modules
+
+`filebeat modules enable elasticsearch-xpack`
+
+Setup cluster id in the processors block:
+
+```
+processors:
+  - add_fields:
+    target: elasticsearch
+    fields:
+      cluster.id: <CLUSTER_ID>
+```
+
 
 # Backend setup
 
-Note: The backend requires Java version 8 or higher.
+**Note: The backend requires Java version 8 or higher.
 
 1. Extract the backend application from the dbeast-monitor-backend-VERSION.zip file.
 2. Edit the application configuration file: config/server. If desired, you can change the host and port or use the
@@ -138,9 +188,10 @@ Note: The backend requires Java version 8 or higher.
    - For the Linux users from zip file Configuration folder - <GRAFANA_DIR>/config Plugins folder - <GRAFANA_DIR>
    /data/plugins
    - For Windows user Configuration folder - <GRAFANA_DIR>\config Plugins folder - <GRAFANA_DIR>\data\plugins
-   Note: Replace the "<GRAFANA_DIR>" with the actual directory where Grafana is installed on your system.
+   **Note: Replace the "<GRAFANA_DIR>" with the actual directory where Grafana is installed on your system.
 ##  Grafana setup
-1. Install Grafana or use an existing one. The application has been tested with Grafana versions 9.x.
+
+1. Install Grafana or use an existing one. The application has been tested with Grafana versions 9.4 to 9.10. 
    Grafana installation guide can be found in the following link:
 
    https://grafana.com/docs/grafana/latest/setup-grafana/installation/
@@ -152,21 +203,21 @@ Note: The backend requires Java version 8 or higher.
     ![./img/overview/GrafanaChangeToDev.jpg](./img/installation_guide/GrafanaChangeToDev.jpg)
 
 2. Set up the navigation in Grafana. Go to the **_grafana.ini file > feature_toggles_** part and add the following:
+
    [feature_toggles]
 
-    ![./img/overview/GrafanaSetupTopNav.jpg](./img/installation_guide/GrafanaSetupTopNav.jpg)
+   topnav = false
+
+   ![./img/overview/GrafanaSetupTopNav.jpg](./img/installation_guide/GrafanaSetupTopNav.jpg)
 
 3. Restart Grafana.
-   If you do not have the "JSON API datasource" plugin (marcusolsson-json-datasource) installed in Grafana, you can
-   install it from the Plugins section (recommended), or copy and extract the marcusolsson-json-datasource.zip file into
-   the Grafana plugins folder.
+4. If you do not have the "JSON API datasource" plugin (marcusolsson-json-datasource) installed in Grafana, you can install it using the following link:
+   [https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation)
 
-4. If you do not have the "Dynamic Text" plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it
-from the Plugins section (recommended), or copy and extract the **_marcusolsson-dynamictext-panel.zip_** file into the Grafana
-plugins folder.
+5. If you do not have the "Dynamic Text" plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
+   [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
 
-5. Copy and extract the **_dbeast-dbeastmonitor-app.zip_** file into the Grafana plugins folder.
-6. Copy and extract the **_dbeast-add_new_es_cluster-panel.zip_** file into the Grafana plugins folder.
+6. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** files into the Grafana plugins folder.
 7. Restart Grafana:
 8. In the Grafana Plugins page, there are two new plugins:
 
@@ -188,14 +239,6 @@ plugins folder.
 10. Click "Test" to see if the Grafana is defined correctly.
 11. If the status is “GREEN” press "Save" to save the settings, otherwise check that the credentials you have entered are
     correct, then click “Test” again.
-12. For the Grafana version 9.5: To see the application icon on the home page (recommended), add the following
-    configurations in the **_grafana.ini_** file:
 
-    `[navigation.app_sections]`
-
-    `dbeast-dbeastmonitor-app = root`
-
-    ![./img/overview/GrafanaApplicaionConfigurationPluginsPage.jpg](./img/installation_guide/GrafanaApplicaionConfigurationPluginsPage.jpg)
-
-13. Restart Grafana.
+12. Restart Grafana.
 
