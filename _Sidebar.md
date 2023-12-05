@@ -18,4 +18,4 @@ DBeast monitor home page
   * [Index overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-index-patterns-overview)
   * [Shards overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
-  * [Elasticsearch ingest pipelines overview]((https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard))
+  * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
