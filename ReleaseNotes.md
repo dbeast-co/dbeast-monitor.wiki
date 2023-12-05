@@ -1,0 +1,29 @@
+# Dbeast Monitor Release notes
+## Version 0.5.0
+- New data sources:
+  * Metricbeat + Monitoring datasource
+  * Logs datasource
+  * Elasticsearch Ingest pipeline datasource
+
+- New dashboards:
+  * Elasticsearch host overview
+  * Elasticsearch ingest pipelines overview
+  * Elasticsearch ingest pipeline analytics
+  * Elasticsearch index monitor
+  * Elasticsearch index patterns monitor
+
+- Updated dashboards
+  * Elastic stack monitor
+  * Logstash instance monitor
+  * Logstash overview
+  * Logstash pipeline analytics
+  * Elasticsearch shard level monitor
+
+
+- Name conventions update
+
+
+## Version 0.4.0-RC
+
+Initial release.
+

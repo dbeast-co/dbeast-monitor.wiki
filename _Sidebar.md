@@ -19,3 +19,7 @@ DBeast monitor home page
   * [Shards overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
   * [Elasticsearch ingest pipelines overview]((https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard))
+
+- [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/ReleaseNotes)
+  * [Version 0.5.0](https://github.com/dbeast-co/dbeast-monitor/wiki/ReleaseNotes#version-050)
+  * [Version 0.4.0-RC](https://github.com/dbeast-co/dbeast-monitor/wiki/ReleaseNotes#version-040-rc)
