@@ -35,7 +35,7 @@ The Monitor menu contains the list of the links to the monitoring dashboards:
   grouped by name pattern with stats, such as size, ingest rate, etc.
 - [Elasticsearch Shards overview](#elasticsearch-shards-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
   shard per node ingest/search etc.
-- [Elasticsearch Ingest pipelines overview](#elasticsearch-shards-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
+- [Elasticsearch Ingest pipelines overview](#elasticsearch-ingest-pipelines-overview-dashboard) – The dashboard for the index analytics in the shard level, such as
   shard per node ingest/search etc.
 - [Logstash overview](#logstash-overview-dashboard) – The dashboard contains Logstash instances stats overview, such
   as errors in the pipelines per instance or per pipeline, exceptions, etc.
@@ -183,5 +183,19 @@ This dashboard provides you information about a particular Logstash pipeline. Th
 pipeline failures per plugin as well as estimate the pipeline optimal performance. 
  
 ![./img/dashboards/LogstashPipelineDashboard.jpg](./img/dashboards/LogstashPipelineDashboard.jpg)
+
+
+## Elasticsearch ingest pipelines overview dashboard
+
+This dashboard provides you information about the Elasticsearch ingest pipelines
+
+![./img/dashboards/EsIngestPipelinesOverviewDashboard.jpg](./img/dashboards/EsIngestPipelinesOverviewDashboard.jpg)
+
+## Elasticsearch ingest pipeline dashboard
+
+This dashboard provides you information about a particular Elasticsearch ingest pipeline
+
+![./img/dashboards/EsIngestPipelineDashboard.jpg](./img/dashboards/EsIngestPipelineDashboard.jpg)
+
 
     
