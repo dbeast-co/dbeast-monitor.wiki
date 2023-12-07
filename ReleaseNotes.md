@@ -1,4 +1,9 @@
 # Dbeast Monitor Release notes
+
+## Version 0.5.1
+- Fixed bug in the Logstash logs and metrics configuration files
+
+
 ## Version 0.5.0
 - New data sources:
   * Metricbeat + Monitoring datasource
