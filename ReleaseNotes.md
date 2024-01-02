@@ -1,6 +1,9 @@
 # Dbeast Monitor Release notes
 
 ## Version 0.6.0
+- Bug fixes
+  * Exception in case of timeout response from one of the cluster #17
+  
 - New data sources:
   * Thread pools datasource
 
