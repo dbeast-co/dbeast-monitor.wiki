@@ -3,13 +3,13 @@ DBeast monitor home page
 
 - [Overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Home)
 
-- [Installation Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions)
-  * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#installation-files)
-  * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#elasticsearch-configuration)
-  * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#logstash-configuration)
-  * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#beats-setup)
-  * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#backend-setup)
-  * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/InstallationInstructions#grafana-configuration)
+- [Installation Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions)
+  * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#installation-files)
+  * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#elasticsearch-configuration)
+  * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#logstash-configuration)
+  * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
+  * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
+  * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
 
 - [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
