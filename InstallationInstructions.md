@@ -50,24 +50,25 @@ The application package contains several parts:
 
 **Note: We strongly recommended using the dedicated Logstash.**
 
-1. Extract the Logstash configuration files from the **_logstash_config.zip_**.
+1. All configuration files are placed in the **_setup -> logstash_config_** folder. 
 2. Update the Logstash configuration files:
-   * In ALL configuration files, update the Elasticsearch outputs. If you have a dedicated monitoring cluster, add the
-      requisites of your MONITORING Elasticsearch cluster, otherwise use your PRODUCTION cluster.
-
-      ![./img/overview/ChangeOutputESCredentials.jpg](./img/installation_guide/ChangeOutputESCredentials.jpg)
-
-   * In ALL configuration files, set up your Elasticsearch cluster ID in the input in the "[elasticsearch][cluster][id]" field.
-
-     ![./img/overview/ClusterUIDChangeExample.jpg](./img/installation_guide/ClusterUIDChangeExample.jpg)
-
-   * You can obtain the **_Cluster id_** from your cluster via the API:
+   * Obtain the **_Cluster id_** from your cluster via the API:
 
      `GET /`
 
       Go to the cluster_uuid field.
 
      ![./img/overview/GetClusterUID.jpg](./img/installation_guide/GetClusterUID.jpg)
+
+   * In ALL configuration files, set up your Elasticsearch cluster ID in the input in the "[elasticsearch][cluster][id]" field.
+
+     ![./img/overview/ClusterUIDChangeExample.jpg](./img/installation_guide/ClusterUIDChangeExample.jpg)
+
+   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, 
+   **_dbeast-mon-es-enrich_queue-metrics.conf_**,**_dbeast-mon-es-thread_pools.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, 
+   update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
+
+     ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
 
    * In the **_dbeast-mon-logstash-logs.conf_** file, go to the “path” field and update the path to the Logstash logs (default
   path on Linux: /var/log/logstash).
@@ -77,10 +78,11 @@ The application package contains several parts:
    * If you have defined the Logstash monitoring API, you should update the Logstash IP in the **_dbeast-mon-logstash-metrics.conf_** file.
 
      ![./img/overview/ChangeLogstashMetricsIP.jpg](./img/installation_guide/ChangeLogstashMetricsIP.jpg)
+   
+   * In ALL configuration files, update the Elasticsearch outputs. If you have a dedicated monitoring cluster, add the
+      requisites of your MONITORING Elasticsearch cluster, otherwise use your PRODUCTION cluster.
 
-   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, **_dbeast-mon-es-enrich_queue-metrics.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
-
-     ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
+      ![./img/overview/ChangeOutputESCredentials.jpg](./img/installation_guide/ChangeOutputESCredentials.jpg)
 
 3. Copy the **_mon-logstash-logs.conf_** and the **_mon-logstash-metrics.conf_** files to EACH of the monitored Logstash config
    folders.
@@ -93,7 +95,8 @@ The application package contains several parts:
      ![./img/overview/LogstashPipelineDefinition.jpg](./img/installation_guide/LogstashPipelineDefinition.jpg)
 
 5. Restart Logstash if the `config.reload.automatic: true` option is not defined.
-6. Copy the **_mon-es-index-stats.conf_**, **_mon-es-index-summary.conf_**, and **_mon-es-shards-stats.conf_** configuration files to your
+6. Copy the **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**,
+   **_dbeast-mon-es-enrich_queue-metrics.conf_**,**_dbeast-mon-es-thread_pools.conf_**, and **_dbeast-mon-es-shards-stats.conf_** configuration files to your
    MONITORING Logstash config folder.
 7. Add the pipeline definitions to the pipelines.yml file in the Logstash configuration folder.
    You can copy it from the provided example file pipeline_monitoring.yml.
@@ -132,6 +135,8 @@ processors:
       cluster.id: <CLUSTER_ID>
 ```
 
+You can use "dbeast-mon user" as a elasticsearch output credentials
+
 For the Linux users - Uncomment diskio option in the System modules
 
 ![./img/overview/BeatsInstallation.jpg](./img/installation_guide/BeatsInstallation.jpg)
@@ -155,6 +160,7 @@ processors:
       cluster.id: <CLUSTER_ID>
 ```
 
+You can use "dbeast-mon user" as a elasticsearch output credentials
 
 # Backend setup
 
@@ -240,5 +246,4 @@ processors:
 11. If the status is “GREEN” press "Save" to save the settings, otherwise check that the credentials you have entered are
     correct, then click “Test” again.
 
-12. Restart Grafana.
 

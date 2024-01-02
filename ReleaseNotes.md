@@ -1,5 +1,21 @@
 # Dbeast Monitor Release notes
 
+## Version 0.6.0
+- New data sources:
+  * Thread pools datasource
+
+- Updated dashboards
+  * Elasticsearch host overview
+  * Elasticsearch ingest pipelines overview
+  * Elasticsearch ingest pipeline analytics
+  * Elasticsearch index monitor
+  * Elasticsearch index patterns monitor
+  * Elastic stack monitor
+  * Logstash instance monitor
+  * Logstash overview
+  * Logstash pipeline analytics
+  * Elasticsearch shard level monitor
+
 ## Version 0.5.1
 - Fixed bug in the Logstash logs and metrics configuration files
 
