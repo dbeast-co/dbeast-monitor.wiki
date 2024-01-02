@@ -2,7 +2,8 @@
 
 ## Version 0.6.0
 - Bug fixes
-  * Exception in case of timeout response from one of the cluster #17
+  * Exception in case of timeout response from one of the cluster [#17](https://github.com/dbeast-co/dbeast-monitor/issues/17)
+  * Incorrect cluster id definition in case of Cluster id contains "--" [#28](https://github.com/dbeast-co/dbeast-monitor/issues/28)
   
 - New data sources:
   * Thread pools datasource
