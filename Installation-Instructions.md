@@ -2,6 +2,9 @@
 
 ## Installation files
 
+The latest stable version of "DBeast monitor" can be found on the [Release page](https://github.com/dbeast-co/dbeast-monitoring-for-elastic-stack/releases).
+
+
 The application package contains several parts:
 
 - Application plugin for the Grafana OSS application
@@ -121,11 +124,7 @@ Metricbeat documentation can be found in the following link:
 
 [https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html)
 
-Enable Elasticsearch-xpack
-
-`metricbeat modules enable elasticsearch-xpack`
-
-Setup cluster id in the processors block:
+Setup cluster id in the **metricbeat.yml** file within the processors block:
 
 ```
 processors:
@@ -135,7 +134,7 @@ processors:
       cluster.id: <CLUSTER_ID>
 ```
 
-You can use "dbeast-mon user" as a elasticsearch output credentials
+You can use "dbeast-mon user" as an elasticsearch output credentials
 
 For the Linux users - Uncomment diskio option in the System modules
 
@@ -146,11 +145,7 @@ Filebeat documentation can be found in the following link:
 
 [https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html)
 
-Enable Elasticsearch modules
-
-`filebeat modules enable elasticsearch-xpack`
-
-Setup cluster id in the processors block:
+Setup cluster id in the **filebeat.yml** file within the processors block:
 
 ```
 processors:
@@ -177,7 +172,7 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
 
      * Run the script:
    
-       `./dbeast-toolkit.sh`
+       `./dbeast-monitor.sh`
    
        If you want the application to run permanently, use the command nohup:
      
