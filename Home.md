@@ -31,7 +31,7 @@ We use every effort to develop the utmost flexible solution for adding your own 
 ## Requirements
 - Grafana 9.5+
 - Java 8+
-- Logstash 8.1+
+- Logstash 8.8+
 - Elasticsearch 8+
 
 

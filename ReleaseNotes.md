@@ -1,5 +1,9 @@
 # Dbeast Monitor Release notes
 
+## Version 0.6.1
+- Bug fixes
+  * Incorrect host definition in the logstash-logs configuration file [#43](https://github.com/dbeast-co/dbeast-monitor/issues/43)
+
 ## Version 0.6.0
 - Bug fixes
   * Exception in case of timeout response from one of the cluster [#17](https://github.com/dbeast-co/dbeast-monitor/issues/17)
