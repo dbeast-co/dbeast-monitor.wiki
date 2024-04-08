@@ -195,7 +195,7 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
 6. If you do not have the "Grafana HTTP API" plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
 
-7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** files into the Grafana plugins folder.
+7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** or, for Linux users, **_dbeast-dbeastmonitor-app-<VERSION>.tar.gz_** files into the Grafana plugins folder.
 8. Restart Grafana:
 9. In the Grafana Plugins page, there are two new plugins:
 
