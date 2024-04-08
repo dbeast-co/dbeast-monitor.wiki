@@ -1,4 +1,24 @@
-# Dbeast Monitor Release notes
+# DBeast Monitor Release notes
+
+## Version 0.7.0
+- Bug fixes
+  * Incorrect Aggregation of Pipeline Data in Logstash Overview Dashboard [#48](https://github.com/dbeast-co/dbeast-monitor/issues/48)
+
+- New data sources:
+  * Elasticsearch Tasks API datasource
+
+- New dashboards:
+  * Elasticsearch Tasks analytics
+
+- Features
+  * The backend component moved to the Grafana plugin
+  
+- Updated dashboards
+  * Elasticsearch host overview
+  * Elasticsearch index monitor
+  * Elastic stack monitor
+  * Logstash instance monitor
+  * Logstash overview
 
 ## Version 0.6.1
 - Bug fixes

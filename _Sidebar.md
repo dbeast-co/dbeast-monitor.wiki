@@ -10,7 +10,7 @@ DBeast monitor home page
   * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
-
+- [Upgrade Instructions]()
 - [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)

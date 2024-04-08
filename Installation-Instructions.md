@@ -68,7 +68,7 @@ The application package contains several parts:
      ![./img/overview/ClusterUIDChangeExample.jpg](./img/installation_guide/ClusterUIDChangeExample.jpg)
 
    *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, 
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**,**_dbeast-mon-es-thread_pools.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, 
+   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, 
    update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
 
      ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
@@ -99,8 +99,8 @@ The application package contains several parts:
 
 5. Restart Logstash if the `config.reload.automatic: true` option is not defined.
 6. Copy the **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**,
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**,**_dbeast-mon-es-thread_pools.conf_**, and **_dbeast-mon-es-shards-stats.conf_** configuration files to your
-   MONITORING Logstash config folder.
+   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_** 
+   configuration files to your MONITORING Logstash config folder.
 7. Add the pipeline definitions to the pipelines.yml file in the Logstash configuration folder.
    You can copy it from the provided example file pipeline_monitoring.yml.
 8. Run the Logstash.
@@ -157,30 +157,6 @@ processors:
 
 You can use "dbeast-mon user" as a elasticsearch output credentials
 
-# Backend setup
-
-**Note: The backend requires Java version 8 or higher.
-
-1. Extract the backend application from the dbeast-monitor-backend-VERSION.zip file.
-2. Edit the application configuration file: config/server. If desired, you can change the host and port or use the
-   default settings.
-3. To run the backend application:
-   - For Linux users:
-     * Make the _**dbeast-monitor.sh**_ script executable:
-
-       ` chmod +x dbeast-monitor.sh`
-
-     * Run the script:
-   
-       `./dbeast-monitor.sh`
-   
-       If you want the application to run permanently, use the command nohup:
-     
-       ` nohup ./dbeast-monitor.sh &`
-   - For Windows users:
-     * Run the dbeast-monitor.bat script:
-        `./dbeast-monitor.bat`
-
 # Grafana configuration
 
 ## Grafana folders
@@ -218,9 +194,12 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
 5. If you do not have the "Dynamic Text" plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
 
-6. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** files into the Grafana plugins folder.
-7. Restart Grafana:
-8. In the Grafana Plugins page, there are two new plugins:
+6. If you do not have the "Grafana HTTP API" plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
+   [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
+
+7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** files into the Grafana plugins folder.
+8. Restart Grafana:
+9. In the Grafana Plugins page, there are two new plugins:
 
     ![./img/overview/GrafanaPlugins.jpg](./img/installation_guide/GrafanaPlugins.jpg)
 
@@ -228,17 +207,6 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
     
     ![./img/overview/GrafanaEnablePluginPage.jpg](./img/installation_guide/GrafanaEnablePluginPage.jpg)
 
-9. In the plugin Configuration page, enter the following settings:
 
-    ![./img/overview/GrafanaApplicaionConfigurationPluginsPage.jpg](./img/installation_guide/GrafanaApplicaionConfigurationPluginsPage.jpg)
-
-   - Grafana host – Your current Grafana URL.
-   - Username and password – Grafana credentials
-   - Application host – Backend host URL that you defined in the backend setup.
-   - "Is replace keystore" checkbox – Check it in case you already have the backend installed and want to update your Grafana or backend settings.
-
-10. Click "Test" to see if the Grafana is defined correctly.
-11. If the status is “GREEN” press "Save" to save the settings, otherwise check that the credentials you have entered are
-    correct, then click “Test” again.
 
 
