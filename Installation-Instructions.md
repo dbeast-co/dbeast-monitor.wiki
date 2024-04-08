@@ -8,8 +8,6 @@ The latest stable version of "DBeast monitor" can be found on the [Release page]
 The application package contains several parts:
 
 - Application plugin for the Grafana OSS application
-- Elasticsearch new cluster definition panel for the Grafana OSS application
-- Backend application used for cluster management (adding or removing)
 - Elasticsearch configurations: Files with index templates for indexing analytics data
 - Logstash configuration: Files with pipelines for data shipment
 - Beats configuration: File with Beats configuration update
