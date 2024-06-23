@@ -189,7 +189,7 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
 4. If you do not have the "JSON API datasource" plugin (marcusolsson-json-datasource) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation)
 
-5. If you do not have the "Dynamic Text" plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
+5. If you do not have the "Business Text" ("Dynamic Text") plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
 
 6. If you do not have the "Grafana HTTP API" plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
