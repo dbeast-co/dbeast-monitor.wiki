@@ -1,5 +1,10 @@
 # Upgrade instructions
 
+## Version 0.7.1
+1. Replace the Grafana application with the new version
+2. Update and replace the dbeast-mon-es-ingest_pipelines-metrics.conf Logstash configuration file 
+
+
 ## Version 0.7.0
 ### Backend upgrade
 1. Delete backend application
