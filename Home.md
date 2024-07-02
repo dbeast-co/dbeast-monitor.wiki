@@ -6,6 +6,9 @@ This platform provides a powerful UI for monitoring, analyzing, and optimizing o
 ## Documentation
 This wiki contains additional and more in-depth information on some topics. See the sidebar for listing of all available pages.
 
+## Video guides
+[How to install "DBeast Monitor"](https://youtu.be/-i_9fsjk_iw?si=MM4R3URVa62Pj-Fd)
+
 ## Key features
 DBeast monitor supports monitoring for multiple clusters. Right now, for each cluster, we have the following monitoring options:
 1. Elastic stack monitoring
