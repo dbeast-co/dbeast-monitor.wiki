@@ -1,1 +1,1 @@
-&copy; 2022 - 2023 DBeast. All rights reserved
+&copy; 2022 - 2024 DBeast. All rights reserved
