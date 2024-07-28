@@ -9,7 +9,7 @@ The application package contains several parts:
 
 - Application plugin for the Grafana OSS application
 - Elasticsearch configurations: Files with index templates for indexing analytics data
-- Logstash configuration: Files with pipelines for data shipment
+- Logstash configuration: Files with pipelines for data shipment, that you can use instead of automatically pipeline generation
 - Beats configuration: File with Beats configuration update
 
 ## Elasticsearch configuration
@@ -44,13 +44,17 @@ The application package contains several parts:
     **Note: This step is not mandatory; you can use any other user with relevant permissions (for example, an elastic user).**
 
 
-- Copy the component templates from the **_all-components.json_** file to the Kibana "Dev Tools" and ingest them.
-- Copy the index templates from the **_all-templates.json_** file to the Kibana "Dev Tools" and ingest them.
+- Copy all required components (ILM, templates) from the **all-templates.json_** file to the Kibana "Dev Tools" and ingest them.
 
 # Logstash configuration
 
 **Note: We strongly recommended using the dedicated Logstash.**
 
+## For the automated configuration files generation:
+For the configuration files generation, use the [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster) dashboard.
+
+
+## For the manual configuration files configuration
 1. All configuration files are placed in the **_setup -> logstash_config_** folder. 
 2. Update the Logstash configuration files:
    * Obtain the **_Cluster id_** from your cluster via the API:

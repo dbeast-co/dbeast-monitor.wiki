@@ -21,6 +21,7 @@ DBeast monitor home page
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 0.8.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-080)
   * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-071)
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-070)
   * [Version 0.6.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-061)
