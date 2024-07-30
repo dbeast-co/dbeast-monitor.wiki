@@ -1,5 +1,13 @@
 # Upgrade instructions
 
+## Version 0.8.1
+### **Attention! This version is not compatible with previous versions!**
+
+Due to changes in the data structure, we recommend reinstalling the system from scratch. Using old data is possible but requires a considerable number of modifications. 
+Please contact us if you need explanations or assistance with the upgrade.
+
+
+
 ## Version 0.7.1
 1. Replace the Grafana application with the new version
 2. Update and replace the dbeast-mon-es-ingest_pipelines-metrics.conf Logstash configuration file 

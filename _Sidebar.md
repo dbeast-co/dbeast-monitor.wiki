@@ -10,7 +10,6 @@ DBeast monitor home page
   * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
-- [Upgrade Instructions]()
 - [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
@@ -20,7 +19,13 @@ DBeast monitor home page
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
+- [Upgrade Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions)
+  * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
+  * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-071)
+  * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
+  * 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-081)
   * [Version 0.8.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-080)
   * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-071)
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-070)
