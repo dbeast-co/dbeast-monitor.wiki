@@ -23,16 +23,18 @@
 
 ### "Cluster inject configuration" setup
 
-1. Activate Download Button.
+1. Press Download Button.
 
    Once the status is “GREEN” or “YELLOW,” the "Download" button will become active. You can then download all or part of the Elasticsearch configurations.
    ![./img/add_new_cluster/new_cluster_after_test.png](./img/add_new_cluster/new_cluster_after_test.png)
 2. Unpack Configuration Files
 
    Unpack and copy the configuration files from **_ESConfigurationFiles.zip_** to your monitoring cluster. It is recommended to use the same folder structure as in the archive for multi-cluster installations.
-3. Copy Pipelines Configuration
+3. Fix and Copy Pipelines Configuration
    
-   Copy the content of the generated pipelines.yml file into the Monitoring Logstash config folder.
+   Copy the content of the generated **_pipelines.yml_** file into the Monitoring Logstash config folder **_pipelines.yml_** file 
+   and update the Logstash configuration folder path.
+   ![./img/add_new_cluster/change_config_path.png](./img/add_new_cluster/change_config_path.png)
 4. Restart Logstash
 
    Restart Logstash if auto.reload is not defined.
@@ -48,8 +50,12 @@
     - Logstash Logs Folder: Full path to the Logstash log folder. The default Linux logs folder is **_/var/log/logstash_**.
 2. Setup Configuration Files
 
-   After saving one or more Logstash instances, download the configuration files, add them to each Logstash instance, and include them in the pipelines.yml file.
+   After saving one or more Logstash instances, download the configuration files, add them to each Logstash instance, 
+   and include them in the **_pipelines.yml_** file.
    ![./img/add_new_cluster/download_logstash_config.png](./img/add_new_cluster/download_logstash_config.png)
+
+   Update the Logstash configuration folder path in the **_pipelines.yml_** file.
+   ![./img/add_new_cluster/change_config_path_ls.png](./img/add_new_cluster/change_config_path_ls.png)
 
 3. Restart Logstash
 
