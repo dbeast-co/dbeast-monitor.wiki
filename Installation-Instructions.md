@@ -196,7 +196,7 @@ You can use "dbeast-mon user" as a elasticsearch output credentials
 5. If you do not have the "Business Text" ("Dynamic Text") plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
 
-6. If you do not have the "Grafana HTTP API" plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
+6. If you do not have the "Business Satellite" ( old name "Grafana HTTP API") plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
    [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
 
 7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** or, for Linux users, **_dbeast-dbeastmonitor-app-<VERSION>.tar.gz_** files into the Grafana plugins folder.
