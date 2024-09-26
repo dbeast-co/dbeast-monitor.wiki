@@ -3,15 +3,16 @@ DBeast monitor home page
 
 - [Overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Home)
 
-- [Installation Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions)
+- [Installation Instructions - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions)
   * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#installation-files)
   * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#elasticsearch-configuration)
   * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#logstash-configuration)
   * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
+- [Installation Instructions - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions-Container-Version)
   
-- [Add new cluster - "Onprem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
+- [Add new cluster - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 - [Add new cluster - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewClusterContainerVersion)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
@@ -25,7 +26,11 @@ DBeast monitor home page
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
   * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-071)
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
-  * 
+  * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
+  * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-100)
+
+
+
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
   * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-100)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-081)

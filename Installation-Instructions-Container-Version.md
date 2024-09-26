@@ -1,214 +1,136 @@
 # Installation instructions
 
-## Installation files
+# DBeast-Monitor Helm Chart
 
-The latest stable version of "DBeast monitor" can be found on the [Release page](https://github.com/dbeast-co/dbeast-monitoring-for-elastic-stack/releases).
+![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square)
 
+A Helm chart for deploying Grafana and Logstash as part of the DBeast-monitor stack in Kubernetes.
 
-The application package contains several parts:
+## Introduction
 
-- Application plugin for the Grafana OSS application
-- Elasticsearch configurations: Files with index templates for indexing analytics data
-- Logstash configuration: Files with pipelines for data shipment, that you can use instead of automatically pipeline generation
-- Beats configuration: File with Beats configuration update
+This chart bootstraps Grafana and Logstash deployments on a Kubernetes cluster using the Helm package manager.
 
-## Elasticsearch configuration
+## Prerequisites
 
-- We recommend using a dedicated monitoring cluster, but you can use your existing cluster.
-- All configuration files are placed in the **_setup -> es-config_** folder.
-- All configurations can be processed via “Devs tools” in the Kibana.
-- For the Kibana monitoring, the “Elasticsearch monitoring” feature in the prod cluster is supposed to be turned on (
-  internally or with Metricbeat).
-- Elasticsearch requires user permissions. For the correct application work, you need to define two users: *
-  *_dbeast-mon_**
-  and **_dbeast-prod_**. You can define these users in following steps:
-    * User for the Production cluster:
-        1. From the **_authentication-prod.json_** file, copy the role and user definition to the Kibana "Dev Tools".
-        2. Update the user password and ingest.
+- Kubernetes 1.12+
+- Helm 3.0+
 
-      ![./img/overview/UserPasswordUpdateProd.jpg](./img/installation_guide/UserPasswordUpdateProd.jpg)
+## Installation
 
-    * User for the Monitoring cluster:
-        1. From the **_authentication-mon.json_** file, copy the role and user definition to the Kibana "Dev Tools".
-        2. Update the user password and ingest.
+### Add Helm Repository
 
-      ![./img/overview/UserPasswordUpdateMon.jpg](./img/installation_guide/UserPasswordUpdateMon.jpg)
-
-    * If you have the same cluster for prod and mon:
-        1. From the **_authentication-all-in-one.json_** file, copy the role and user definition to the Kibana "Dev
-           Tools".
-        2. Update the user passwords and ingest.
-
-      ![./img/overview/UserPasswordUpdateAllInOne.jpg](./img/installation_guide/UserPasswordUpdateAllInOne.jpg)
-
-    **Note: This step is not mandatory; you can use any other user with relevant permissions (for example, an elastic user).**
-
-
-- Copy all required components (ILM, templates) from the **all-templates.json_** file to the Kibana "Dev Tools" and ingest them.
-
-# Logstash configuration
-
-**Note: We strongly recommended using the dedicated Logstash.**
-
-## For the automated configuration files generation:
-For the configuration files generation, use the [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster) dashboard.
-
-
-## For the manual configuration files configuration
-1. All configuration files are placed in the **_setup -> logstash_config_** folder. 
-2. Update the Logstash configuration files:
-   * Obtain the **_Cluster id_** from your cluster via the API:
-
-     `GET /`
-
-      Go to the cluster_uuid field.
-
-     ![./img/overview/GetClusterUID.jpg](./img/installation_guide/GetClusterUID.jpg)
-
-   * In ALL configuration files, set up your Elasticsearch cluster ID in the input in the "[elasticsearch][cluster][id]" field.
-
-     ![./img/overview/ClusterUIDChangeExample.jpg](./img/installation_guide/ClusterUIDChangeExample.jpg)
-
-   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, 
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, 
-   update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
-
-     ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
-
-   * In the **_dbeast-mon-logstash-logs.conf_** file, go to the “path” field and update the path to the Logstash logs (default
-  path on Linux: /var/log/logstash).
-
-     ![./img/overview/ChangeLogstashLogsPath.jpg](./img/installation_guide/ChangeLogstashLogsPath.jpg)
-
-   * If you have defined the Logstash monitoring API, you should update the Logstash IP in the **_dbeast-mon-logstash-metrics.conf_** file.
-
-     ![./img/overview/ChangeLogstashMetricsIP.jpg](./img/installation_guide/ChangeLogstashMetricsIP.jpg)
-   
-   * In ALL configuration files, update the Elasticsearch outputs. If you have a dedicated monitoring cluster, add the
-      requisites of your MONITORING Elasticsearch cluster, otherwise use your PRODUCTION cluster.
-
-      ![./img/overview/ChangeOutputESCredentials.jpg](./img/installation_guide/ChangeOutputESCredentials.jpg)
-
-3. Copy the **_mon-logstash-logs.conf_** and the **_mon-logstash-metrics.conf_** files to EACH of the monitored Logstash config
-   folders.
-4. Add the pipeline definitions to the **_pipelines.yml_** file in the Logstash configuration folder.
-
-   **Note: You can copy it from the provided example file **_pipeline_each_logstash.yml_**. Check and update the pipeline
-   configuration files path. You can use dedicated folder inside the configuration folder for the monitoring pipelines
-   separation. For example:
-   
-     ![./img/overview/LogstashPipelineDefinition.jpg](./img/installation_guide/LogstashPipelineDefinition.jpg)
-
-5. Restart Logstash if the `config.reload.automatic: true` option is not defined.
-6. Copy the **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**,
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_** 
-   configuration files to your MONITORING Logstash config folder.
-7. Add the pipeline definitions to the pipelines.yml file in the Logstash configuration folder.
-   You can copy it from the provided example file pipeline_monitoring.yml.
-8. Run the Logstash.
-   You can check if all operational data exists by running the cat indices request from the Kibana “Dev Tools”.
-   **Note: The dbeast-es-shards* indices can appear after 5 minutes! If you do not see the dbeast-logstash-logs-*** index,
-   it means that the path, that you defined for the Logstash logs is incorrect, or the Logstash did not catch the
-   pipeline.
-
-
-   ```GET _cat/indices/dbeast*```
-
-
-![./img/overview/CheckIsOperationalIndicesCreated.jpg](./img/installation_guide/CheckIsOperationalIndicesCreated.jpg)
-
-# Beats setup
-
-**Note: You can leverage your existing Metricbeats and Filebeats deployments. However, you'll need to incorporate 'elasticsearch.cluster.id' into their configurations.** 
-
-## Metricbeat:
-Metricbeat documentation can be found in the following link:
-
-[https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation-configuration.html)
-
-Setup cluster id in the **metricbeat.yml** file within the processors block:
-
-```
-processors:
-  - add_fields:
-    target: elasticsearch
-    fields:
-      cluster.id: <CLUSTER_ID>
+```sh
+helm repo add dbeast https://dbeast-co.github.io/dbeast-monitor-helm
+helm repo update
 ```
 
-You can use "dbeast-mon user" as an elasticsearch output credentials
+### Install Chart
 
-For the Linux users - Uncomment diskio option in the System modules
-
-![./img/overview/BeatsInstallation.jpg](./img/installation_guide/BeatsInstallation.jpg)
-
-## Filebeat
-Filebeat documentation can be found in the following link:
-
-[https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation-configuration.html)
-
-Setup cluster id in the **filebeat.yml** file within the processors block:
-
-```
-processors:
-  - add_fields:
-    target: elasticsearch
-    fields:
-      cluster.id: <CLUSTER_ID>
+```sh
+helm install dbeast-monitor dbeast/dbeast-monitor
 ```
 
-You can use "dbeast-mon user" as a elasticsearch output credentials
+The command deploys Grafana and Logstash on the Kubernetes cluster with default configurations. The configurations can
+be customized using the `values.yaml` file.
 
-# Grafana configuration
+## Uninstallation
 
-## Grafana folders
-   - For the Linux package manager users (yum, apt): Configuration folder - /etc/grafana Plugins folder -
-   /var/lib/grafana/plugins
-   - For the Linux users from zip file Configuration folder - <GRAFANA_DIR>/config Plugins folder - <GRAFANA_DIR>
-   /data/plugins
-   - For Windows user Configuration folder - <GRAFANA_DIR>\config Plugins folder - <GRAFANA_DIR>\data\plugins
-   **Note: Replace the "<GRAFANA_DIR>" with the actual directory where Grafana is installed on your system.
-##  Grafana setup
+To uninstall/delete the `dbeast-monitor` deployment:
 
-1. Install Grafana or use an existing one. The application has been tested with Grafana versions 9.4 to 9.10. 
-   Grafana installation guide can be found in the following link:
+```sh
+helm uninstall dbeast-monitor
+```
 
-   https://grafana.com/docs/grafana/latest/setup-grafana/installation/
+This command removes all the Kubernetes components associated with the chart and deletes the release.
 
-   The plugin in beta version doesn't have a signature, therefore you should change Grafana to the development mode or
-   define it to allow plugins in the plugins list. Both options are located in the grafana.ini file that can be found in
-   the Grafana configuration folder.
+## Custom Values File Example
 
-    ![./img/overview/GrafanaChangeToDev.jpg](./img/installation_guide/GrafanaChangeToDev.jpg)
+To customize the deployment while keeping the rest of the values as defaults, you can create your own
+`custom-values.yaml` file. Below is an example of a partial custom values file:
 
-2. Set up the navigation in Grafana. Go to the **_grafana.ini file > feature_toggles_** part and add the following:
+```yaml
+ingress:
+  enabled: true
+  hosts:
+    - dbeast.mycompany.com
+  paths:
+    - /
+  ingressClassName: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 
-   [feature_toggles]
+logstash:
+  resources:
+    limits:
+      cpu: 2
+      memory: 6Gi
+    requests:
+      cpu: 2
+      memory: 2Gi
+  env:
+    - name: LS_HEAP_SIZE
+      value: "1g"
+```
 
-   topnav = false
+To use the custom values file along with the default values, run the following command:
 
-   ![./img/overview/GrafanaSetupTopNav.jpg](./img/installation_guide/GrafanaSetupTopNav.jpg)
+```sh
+helm install dbeast-monitor dbeast/dbeast-monitor -f custom-values.yaml
+```
 
-3. Restart Grafana.
-4. If you do not have the "JSON API datasource" plugin (marcusolsson-json-datasource) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation)
+This command merges the values from `custom-values.yaml` with the default values specified in `values.yaml`, allowing
+you to override only the parts you need.
 
-5. If you do not have the "Business Text" ("Dynamic Text") plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
+## Configuration
 
-6. If you do not have the "Business Satellite" ( old name "Grafana HTTP API") plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
+The following table lists the configurable parameters of the chart and their default values.
 
-7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** or, for Linux users, **_dbeast-dbeastmonitor-app-<VERSION>.tar.gz_** files into the Grafana plugins folder.
-8. Restart Grafana:
-9. In the Grafana Plugins page, there are two new plugins:
+### Grafana Configuration
 
-    ![./img/overview/GrafanaPlugins.jpg](./img/installation_guide/GrafanaPlugins.jpg)
+| Parameter                                         | Description                                   | Default                             |
+|---------------------------------------------------|-----------------------------------------------|-------------------------------------|
+| `grafana.image`                                   | Grafana Docker image                          | `grafana/grafana-oss:9.5.10-ubuntu` |
+| `grafana.service.type`                            | Kubernetes service type                       | `ClusterIP`                         |
+| `grafana.service.port`                            | Kubernetes port where service is exposed      | `3000`                              |
+| `grafana.resources.requests.cpu`                  | Grafana CPU resource requests                 | `1`                                 |
+| `grafana.resources.requests.memory`               | Grafana memory resource requests              | `2Gi`                               |
+| `grafana.persistence.grafana_logs.accessModes`    | Access mode for Grafana logs volume           | `ReadWriteOnce`                     |
+| `grafana.persistence.grafana_logs.size`           | Size of persistent volume for Grafana logs    | `1Gi`                               |
+| `grafana.persistence.grafana_storage.accessModes` | Access mode for Grafana storage volume        | `ReadWriteOnce`                     |
+| `grafana.persistence.grafana_storage.size`        | Size of persistent volume for Grafana storage | `1Gi`                               |
+| `grafana.persistence.grafana_plugins.accessModes` | Access mode for Grafana plugins volume        | `ReadWriteOnce`                     |
+| `grafana.persistence.grafana_plugins.size`        | Size of persistent volume for Grafana plugins | `200Mi`                             |
+| `grafana.pluginUrl`                               | URL to install Grafana plugins                | `plugin URL related field`          |
+| `grafana.env`                                     | List of environment variables for Grafana     | `GF_LOG_LEVEL: "info"`              |
+| `grafana.config.grafana.ini`                      | Ini file configuration for Grafana            | `details as per provided yaml`      |
+| `grafana.config.ldap`                             | LDAP configuration for Grafana                | `details as per provided yaml`      |
 
-    Enter the “Dbeast monitor” plugin page and enable it.
-    
-    ![./img/overview/GrafanaEnablePluginPage.jpg](./img/installation_guide/GrafanaEnablePluginPage.jpg)
+### Logstash Configuration
 
+| Parameter                                          | Description                                    | Default                         |
+|----------------------------------------------------|------------------------------------------------|---------------------------------|
+| `logstash.image`                                   | Logstash Docker image                          | `logstash:8.14.3`               |
+| `logstash.service.type`                            | Kubernetes service type                        | `ClusterIP`                     |
+| `logstash.service.port`                            | Kubernetes port where service is exposed       | `9600`                          |
+| `logstash.resources.requests.cpu`                  | Logstash CPU resource requests                 | `1`                             |
+| `logstash.resources.requests.memory`               | Logstash memory resource requests              | `2Gi`                           |
+| `logstash.persistence.logstash_config.accessModes` | Access mode for Logstash config volume         | `ReadWriteOnce`                 |
+| `logstash.persistence.logstash_config.size`        | Size of persistent volume for Logstash config  | `10Mi`                          |
+| `logstash.persistence.logstash_lib.accessModes`    | Access mode for Logstash library volume        | `ReadWriteOnce`                 |
+| `logstash.persistence.logstash_lib.size`           | Size of persistent volume for Logstash library | `10Mi`                          |
+| `logstash.persistence.logstash_logs.accessModes`   | Access mode for Logstash logs volume           | `ReadWriteOnce`                 |
+| `logstash.persistence.logstash_logs.size`          | Size of persistent volume for Logstash logs    | `1Gi`                           |
+| `logstash.env`                                     | List of environment variables for Logstash     | `LS_JAVA_OPTS: "-Xms1g -Xmx1g"` |
+| `logstash.config.logstash.yml`                     | Configuration for Logstash                     | `details as per provided yaml`  |
 
+### Ingress Configuration
 
-
+| Parameter                  | Description                | Default                                             |
+|----------------------------|----------------------------|-----------------------------------------------------|
+| `ingress.enabled`          | Enable Ingress for Grafana | `false`                                             |
+| `ingress.ingressClassName` | Ingress class name         | `nginx`                                             |
+| `ingress.annotations`      | Ingress annotations        | `nginx.ingress.kubernetes.io/rewrite-target: /      |
+|                            |                            | nginx.ingress.kubernetes.io/ssl-redirect: "false"}` |
+| `ingress.hosts`            | Ingress hostnames          | `["dbeast.local"]`                                  |
+| `ingress.tls`              | Ingress TLS configuration  | `[]`                                                |
