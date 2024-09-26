@@ -39,6 +39,10 @@ At this point, the application will perform the following steps:
 - Generate all selected configurations from the "Cluster Inject Configuration" section, inject them into the Logstash pod that is part of the application set, and activate them.
 - Add all required data sources to Grafana.
 
+## **Congratulations! Your Monitor is Ready to Use!**
+
+**You can add more clusters for monitoring similarly.**
+
 ### "Logstash inject configuration" setup
 
 **Important**: his configuration is used for monitoring production Logstash instances.
@@ -64,6 +68,4 @@ At this point, the application will perform the following steps:
    Restart Logstash if auto.reload is not defined.
 
 
-## **Congratulations! Your Monitor is Ready to Use!**
 
-**You can add more clusters for monitoring similarly.**

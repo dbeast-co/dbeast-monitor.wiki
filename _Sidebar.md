@@ -10,7 +10,9 @@ DBeast monitor home page
   * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
-- [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
+  
+- [Add new cluster - "Onprem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
+- [Add new cluster - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewClusterContainerVersion)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
   * [Cluster monitoring](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#cluster-monitoring-dashboard)
@@ -25,6 +27,7 @@ DBeast monitor home page
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
   * 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-100)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-081)
   * [Version 0.8.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-080)
   * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-071)
