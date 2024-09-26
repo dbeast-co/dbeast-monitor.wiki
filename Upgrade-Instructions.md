@@ -1,5 +1,15 @@
 # Upgrade instructions
 
+## Version 1.0.0
+1. Replace the Grafana application with the new version
+2. Update and replace the dbeast-mon-es-index-stats.conf Logstash configuration file
+3. Update and replace the dbeast-mon-es-indices-summary.conf Logstash configuration file
+4. Update and replace the dbeast-mon-logstash-logs.conf Logstash configuration file in each production Logstash
+5. Update Elasticsearch templates
+6. Rollover all dbeast* indices
+
+Please contact us if you need explanations or assistance with the upgrade.
+
 ## Version 0.8.1
 ### **Attention! This version is not compatible with previous versions!**
 

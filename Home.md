@@ -6,6 +6,10 @@ This platform provides a powerful UI for monitoring, analyzing, and optimizing o
 ## Documentation
 This wiki contains additional and more in-depth information on some topics. See the sidebar for listing of all available pages.
 
+## Container versions
+
+- [Helm repository](https://github.com/dbeast-co/dbeast-monitor-helm)
+
 ## Video guides
 - [How to install "DBeast Monitor"](https://youtu.be/-i_9fsjk_iw?si=MM4R3URVa62Pj-Fd)
 - [How to add a new cluster in the "DBeast Monitor"](https://youtu.be/Ig0peS16uiM)
