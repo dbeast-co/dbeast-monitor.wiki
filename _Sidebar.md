@@ -32,6 +32,7 @@ DBeast monitor home page
 
 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 1.0.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-101)
   * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-100)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-081)
   * [Version 0.8.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-080)

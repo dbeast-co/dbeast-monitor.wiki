@@ -2,6 +2,12 @@
 
 ## Version 1.0.0
 1. Replace the Grafana application with the new version
+2. If you use an on-prem version:
+- Update the dbeast-mon-tsds-es-index-stats-mapping-component in the Elasticsearch from the all-templates file in the Setup folder
+- Rollover dbeast-mon-tsds-es-index-stats index
+
+## Version 1.0.0
+1. Replace the Grafana application with the new version
 2. Update and replace the dbeast-mon-es-index-stats.conf Logstash configuration file
 3. Update and replace the dbeast-mon-es-indices-summary.conf Logstash configuration file
 4. Update and replace the dbeast-mon-logstash-logs.conf Logstash configuration file in each production Logstash
