@@ -28,6 +28,7 @@ DBeast monitor home page
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
   * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-100)
+  * [Version 1.0.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-101)
 
 
 
