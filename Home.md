@@ -38,7 +38,6 @@ We use every effort to develop the utmost flexible solution for adding your own 
 3.	Grafana – Visualization UI application – This is the place for all analytics dashboards.
 ## Requirements
 - Grafana 9.5+
-- Java 8+
 - Logstash 8.8+
 - Elasticsearch 8+
 
