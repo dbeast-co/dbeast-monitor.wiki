@@ -23,9 +23,12 @@ DBeast monitor supports monitoring for multiple clusters. Right now, for each cl
 5. Logstash pipeline monitoring
 6. Elasticsearch ingest pipelines overview monitoring
 7. Elasticsearch ingest pipeline monitoring
-8. Index level monitoring
-9. Shards level monitoring
-10. Machine Learning Jobs monitoring
+8. Index patterns and Indices overview monitoring
+9. Index pattern monitoring
+10. Elasticsearch tasks monitoring
+11. Index monitoring
+12. Shards level monitoring
+13. Machine Learning Jobs monitoring
 
 ##  Why call it a platform?
 We use every effort to develop the utmost flexible solution for adding your own customized dashboards based on the existing or additional data.
