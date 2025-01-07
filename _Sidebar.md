@@ -23,16 +23,17 @@ DBeast monitor home page
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
 - [Upgrade Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions)
+  * [Version 1.0.2](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-102)
+  * [Version 1.0.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-101)
+  * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-100)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
   * [Version 0.7.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-071)
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
-  * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-081)
-  * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-100)
-  * [Version 1.0.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-101)
 
 
 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 1.0.2](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-102)
   * [Version 1.0.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-101)
   * [Version 1.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-100)
   * [Version 0.8.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-081)

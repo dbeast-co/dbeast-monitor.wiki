@@ -1,10 +1,15 @@
 # Upgrade instructions
 
-## Version 1.0.1
+## Version 1.0.2
 1. Replace the Grafana application with the new version
 2. If you use an on-prem version:
 - Update the dbeast-mon-tsds-es-index-stats-mapping-component in the Elasticsearch from the all-templates file in the Setup folder
 - Rollover dbeast-mon-tsds-es-index-stats index
+
+## Version 1.0.1
+1. Replace the Grafana application with the new version
+2. Update the dbeast-mon-tsds-logstash-metrics-mapping-component in the Elasticsearch from the all-templates file in the Setup folder
+3. Rollover dbeast-mon-tsds-logstash-metrics index
 
 ## Version 1.0.0
 1. Replace the Grafana application with the new version
