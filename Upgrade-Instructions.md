@@ -1,57 +1,79 @@
-# Upgrade instructions
+# Upgrade Instructions
 
-## Version 1.0.2
-1. Replace the Grafana application with the new version
-2. If you use an on-prem version:
-- Update the dbeast-mon-tsds-es-index-stats-mapping-component in the Elasticsearch from the all-templates file in the Setup folder
-- Rollover dbeast-mon-tsds-es-index-stats index
+## **Version 1.0.3**
 
-## Version 1.0.1
-1. Replace the Grafana application with the new version
-2. Update the dbeast-mon-tsds-logstash-metrics-mapping-component in the Elasticsearch from the all-templates file in the Setup folder
-3. Rollover dbeast-mon-tsds-logstash-metrics index
+1. Replace the Grafana application with the new version.
+2. Update the **`dbeast-mon-tsds-logstash-metrics-mapping-component`** in Elasticsearch. Use the **`all-templates`** file from the **Setup** folder.
+3. Replace the following files in all monitored Logstash instances:
+   - **`dbeast-mon-logstash-logs.conf`**
+   - **`dbeast-mon-logstash-metrics.conf`**
 
-## Version 1.0.0
-1. Replace the Grafana application with the new version
-2. Update and replace the dbeast-mon-es-index-stats.conf Logstash configuration file
-3. Update and replace the dbeast-mon-es-indices-summary.conf Logstash configuration file
-4. Update and replace the dbeast-mon-logstash-logs.conf Logstash configuration file in each production Logstash
-5. Update Elasticsearch templates
-6. Rollover all dbeast* indices
+## **Version 1.0.2**
 
-Please contact us if you need explanations or assistance with the upgrade.
+1. Replace the Grafana application with the new version.
+2. **For on-prem installations**:
+   - Update the **`dbeast-mon-tsds-es-index-stats-mapping-component`** in Elasticsearch using the **`all-templates`** file in the **Setup** folder.
+   - Perform a rollover on the **`dbeast-mon-tsds-es-index-stats`** index.
 
-## Version 0.8.1
-### **Attention! This version is not compatible with previous versions!**
+## **Version 1.0.1**
 
-Due to changes in the data structure, we recommend reinstalling the system from scratch. Using old data is possible but requires a considerable number of modifications. 
-Please contact us if you need explanations or assistance with the upgrade.
+1. Replace the Grafana application with the new version.
+2. Update the **`dbeast-mon-tsds-logstash-metrics-mapping-component`** in Elasticsearch using the **`all-templates`** file in the **Setup** folder.
+3. Perform a rollover on the **`dbeast-mon-tsds-logstash-metrics`** index.
 
+## **Version 1.0.0**
 
+1. Replace the Grafana application with the new version.
+2. Update and replace the following Logstash configuration files:
+   - **`dbeast-mon-es-index-stats.conf`**
+   - **`dbeast-mon-es-indices-summary.conf`**
+   - **`dbeast-mon-logstash-logs.conf`** (in every production Logstash instance).
+3. Update Elasticsearch templates.
+4. Perform a rollover on all **`dbeast*`** indices.
 
-## Version 0.7.1
-1. Replace the Grafana application with the new version
-2. Update and replace the dbeast-mon-es-ingest_pipelines-metrics.conf Logstash configuration file 
+---
 
+## **Version 0.8.1**
 
-## Version 0.7.0
-### Backend upgrade
-1. Delete backend application
+### **Important! This version is not backward compatible.**
 
-### Elasticsearch configurations upgrade
-1. From the **_upgrade_** folder, copy the component templates from the **_all-components.json_** file into the Kibana "Dev Tools" and ingest them.
-2. From the **_upgrade_** folder, copy the index templates from the **_all-templates.json_** file into the Kibana "Dev Tools" and ingest them.
+Due to major changes in the data structure, reinstalling the system is advised. Carrying over old data is possible but will require substantial adjustments.  
+**Contact support for guidance or assistance with the upgrade.**
 
-### Logstash configurations upgrade
-1. From the **_upgrade_** folder, fix the **_dbeast-mon-es-index-stats.conf_** file, as described in the 
-[Installation instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#logstash-configuration), 
-and copy it into your Logstash configuration folder 
-2. Restart Logstash (if required) 
+---
 
-### Grafana upgrade
-1. If you do not have the "Grafana HTTP API" plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
-2. Copy, extract and replace the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** files in the Grafana plugins folder.
-3. Restart Grafana
-4. Disable and Enable the Plugin in the Grafana Plugins page
-   ![./img/overview/GrafanaEnablePluginPage.jpg](./img/installation_guide/GrafanaEnablePluginPage.jpg)
+## **Version 0.7.1**
+
+1. Replace the Grafana application with the new version.
+2. Update and replace the **`dbeast-mon-es-ingest_pipelines-metrics.conf`** Logstash configuration file.
+
+---
+
+## **Version 0.7.0**
+
+### **Backend Upgrade**
+
+1. Remove the existing backend application.
+
+### **Elasticsearch Configurations Upgrade**
+
+1. Import the component and index templates:
+   - Copy templates from the **`all-components.json`** file in the **`upgrade`** folder, and ingest them into Elasticsearch via Kibana Dev Tools.
+   - Copy templates from the **`all-templates.json`** file in the **`upgrade`** folder, and ingest them into Elasticsearch via Kibana Dev Tools.
+
+### **Logstash Configurations Upgrade**
+
+1. Update the **`dbeast-mon-es-index-stats.conf`** configuration file based on the instructions provided in the [Installation Guide](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#logstash-configuration).
+2. Replace the updated file in the Logstash configuration folder.
+3. Restart Logstash if changes require a restart.
+
+### **Grafana Upgrade**
+
+1. If required, install the "Grafana HTTP API" plugin (**volkovlabs-grapi-datasource**) via the [plugin page](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview).
+2. Extract and replace the **`dbeast-dbeastmonitor-app-<VERSION>.zip`** file in the Grafana plugins folder.
+3. Restart Grafana.
+4. Disable and then enable the plugin in the Grafana Plugins page for the changes to take effect.
+
+---
+
+If further clarification or assistance is needed during the upgrade process, feel free to contact support.
