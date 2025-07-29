@@ -4,12 +4,12 @@
 
 1. Navigate to Add New Cluster
    In the Grafana application menu, click "Add new cluster."
-   ![./img/add_new_cluster/GrafanaAddNewClusterPage.jpg](./img/add_new_cluster/GrafanaAddNewClusterPage.jpg)
+   ![./img/add_new_cluster/AddNewCluster.jpg](./img/add_new_cluster/AddNewCluster.jpg)
 
 2. Fill in Required Fields
    Enter all the required information in the fields provided.
 
-   ![./img/add_new_cluster/new_cluster.png](./img/add_new_cluster/new_cluster.png)
+   ![./img/add_new_cluster/AddNewClusterPage.jpg](./img/add_new_cluster/AddNewClusterPage.jpg)
 
 ### "Source connection" setup
 
@@ -26,7 +26,7 @@
 1. Press Download Button.
 
    Once the status is “GREEN” or “YELLOW,” the "Download" button will become active. You can then download all or part of the Elasticsearch configurations.
-   ![./img/add_new_cluster/new_cluster_after_test.png](./img/add_new_cluster/new_cluster_after_test.png)
+   ![./img/add_new_cluster/AddNewClusterPageAfterTest.jpg](./img/add_new_cluster/AddNewClusterPageAfterTest.jpg)
 2. Unpack Configuration Files
 
    Unpack and copy the configuration files from **_ESConfigurationFiles.zip_** to your monitoring cluster. It is recommended to use the same folder structure as in the archive for multi-cluster installations.

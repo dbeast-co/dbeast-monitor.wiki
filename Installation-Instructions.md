@@ -7,115 +7,70 @@ The latest stable version of "DBeast monitor" can be found on the [Release page]
 
 The application package contains several parts:
 
-- Application plugin for the Grafana OSS application
-- Elasticsearch configurations: Files with index templates for indexing analytics data
-- Logstash configuration: Files with pipelines for data shipment, that you can use instead of automatically pipeline generation
+- Application plugin for the Grafana application
 - Beats configuration: File with Beats configuration update
 
-## Elasticsearch configuration
+## Grafana Folder Locations
+- **Linux (Package Manager - yum/apt)**
+    - Configuration folder: `/etc/grafana`
+    - Plugins folder: `/var/lib/grafana/plugins`
 
-- We recommend using a dedicated monitoring cluster, but you can use your existing cluster.
-- All configuration files are placed in the **_setup -> es-config_** folder.
-- All configurations can be processed via “Devs tools” in the Kibana.
-- For the Kibana monitoring, the “Elasticsearch monitoring” feature in the prod cluster is supposed to be turned on (
-  internally or with Metricbeat).
-- Elasticsearch requires user permissions. For the correct application work, you need to define two users: *
-  *_dbeast-mon_**
-  and **_dbeast-prod_**. You can define these users in following steps:
-    * User for the Production cluster:
-        1. From the **_authentication-prod.json_** file, copy the role and user definition to the Kibana "Dev Tools".
-        2. Update the user password and ingest.
+- **Linux (ZIP File Installation)**
+    - Configuration folder: `<GRAFANA_DIR>/config`
+    - Plugins folder: `<GRAFANA_DIR>/data/plugins`
 
-      ![./img/overview/UserPasswordUpdateProd.jpg](./img/installation_guide/UserPasswordUpdateProd.jpg)
+- **Windows**
+    - Configuration folder: `<GRAFANA_DIR>\config`
+    - Plugins folder: `<GRAFANA_DIR>\data\plugins`
 
-    * User for the Monitoring cluster:
-        1. From the **_authentication-mon.json_** file, copy the role and user definition to the Kibana "Dev Tools".
-        2. Update the user password and ingest.
+> **Note**: Replace `<GRAFANA_DIR>` with the actual directory where Grafana is installed.
 
-      ![./img/overview/UserPasswordUpdateMon.jpg](./img/installation_guide/UserPasswordUpdateMon.jpg)
+---
 
-    * If you have the same cluster for prod and mon:
-        1. From the **_authentication-all-in-one.json_** file, copy the role and user definition to the Kibana "Dev
-           Tools".
-        2. Update the user passwords and ingest.
+## Grafana Setup
 
-      ![./img/overview/UserPasswordUpdateAllInOne.jpg](./img/installation_guide/UserPasswordUpdateAllInOne.jpg)
+1. **Install Grafana or Use an Existing Installation**
+    - Ensure Grafana version **10.1 or newer** is installed.
+    - Follow the [Grafana installation guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/).
 
-    **Note: This step is not mandatory; you can use any other user with relevant permissions (for example, an elastic user).**
+2. **Configure Grafana in Development Mode (Optional)**  
+   For unsigned (dev version) plugins, enable development mode or explicitly allow the plugins in the `grafana.ini` file, located in the configuration folder.
 
+   Update the `grafana.ini` file as needed:
+   ![Change Grafana to Development Mode](./img/installation_guide/GrafanaChangeToDev.jpg)
 
-- Copy all required components (ILM, templates) from the **all-templates.json_** file to the Kibana "Dev Tools" and ingest them.
+3. **Restart Grafana**
+
+4. **Install Required Plugins**
+    - **JSON API Datasource Plugin**
+        - Plugin: `marcusolsson-json-datasource`
+        - Installation Guide: [JSON API Datasource](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation)
+
+    - **Dynamic Text Plugin**
+        - Plugin: `marcusolsson-dynamictext-panel`
+        - Installation Guide: [Dynamic Text Plugin](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
+
+    - **Business Satellite (Grafana HTTP API) Plugin**
+        - Plugin: `volkovlabs-grapi-datasource`
+        - Installation Guide: [Business Satellite Plugin](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
+
+5. **Add DBeast Plugins**
+    - Extract the `dbeast-dbeastmonitor-app-<VERSION>.zip` file (or `dbeast-dbeastmonitor-app-<VERSION>.tar.gz` for Linux users) into the Grafana plugins folder.
+
+6. **Restart Grafana**
+
+7. **Verify Plugin Installation**
+    - Navigate to the Grafana Plugins page.
+    - Enable the "DBeast Monitor" plugin:
+      ![Enable DBeast Plugins](./img/installation_guide/GrafanaEnablePlugin.jpg)
+
 
 # Logstash configuration
 
 **Note: We strongly recommended using the dedicated Logstash.**
 
 ## For the automated configuration files generation:
-For the configuration files generation, use the [Add new cluster](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster) dashboard.
-
-
-## For the manual configuration files configuration
-1. All configuration files are placed in the **_setup -> logstash_config_** folder. 
-2. Update the Logstash configuration files:
-   * Obtain the **_Cluster id_** from your cluster via the API:
-
-     `GET /`
-
-      Go to the cluster_uuid field.
-
-     ![./img/overview/GetClusterUID.jpg](./img/installation_guide/GetClusterUID.jpg)
-
-   * In ALL configuration files, set up your Elasticsearch cluster ID in the input in the "[elasticsearch][cluster][id]" field.
-
-     ![./img/overview/ClusterUIDChangeExample.jpg](./img/installation_guide/ClusterUIDChangeExample.jpg)
-
-   *  In the files **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**, 
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_**, 
-   update the requisites of the cluster you want to monitor (it is the PROD Elasticsearch cluster).
-
-     ![./img/overview/ChangeInputESCredentials.jpg](./img/installation_guide/ChangeInputESCredentials.jpg)
-
-   * In the **_dbeast-mon-logstash-logs.conf_** file, go to the “path” field and update the path to the Logstash logs (default
-  path on Linux: /var/log/logstash).
-
-     ![./img/overview/ChangeLogstashLogsPath.jpg](./img/installation_guide/ChangeLogstashLogsPath.jpg)
-
-   * If you have defined the Logstash monitoring API, you should update the Logstash IP in the **_dbeast-mon-logstash-metrics.conf_** file.
-
-     ![./img/overview/ChangeLogstashMetricsIP.jpg](./img/installation_guide/ChangeLogstashMetricsIP.jpg)
-   
-   * In ALL configuration files, update the Elasticsearch outputs. If you have a dedicated monitoring cluster, add the
-      requisites of your MONITORING Elasticsearch cluster, otherwise use your PRODUCTION cluster.
-
-      ![./img/overview/ChangeOutputESCredentials.jpg](./img/installation_guide/ChangeOutputESCredentials.jpg)
-
-3. Copy the **_mon-logstash-logs.conf_** and the **_mon-logstash-metrics.conf_** files to EACH of the monitored Logstash config
-   folders.
-4. Add the pipeline definitions to the **_pipelines.yml_** file in the Logstash configuration folder.
-
-   **Note: You can copy it from the provided example file **_pipeline_each_logstash.yml_**. Check and update the pipeline
-   configuration files path. You can use dedicated folder inside the configuration folder for the monitoring pipelines
-   separation. For example:
-   
-     ![./img/overview/LogstashPipelineDefinition.jpg](./img/installation_guide/LogstashPipelineDefinition.jpg)
-
-5. Restart Logstash if the `config.reload.automatic: true` option is not defined.
-6. Copy the **_dbeast-mon-es-index-stats.conf_**, **_dbeast-mon-es-index-summary.conf_**, **_dbeast-mon-es-ingest_pipelines-metrics.conf_**,
-   **_dbeast-mon-es-enrich_queue-metrics.conf_**, **_dbeast-mon-es-thread_pools.conf_**, **_dbeast-mon-es-tasks.conf_**, and **_dbeast-mon-es-shards-stats.conf_** 
-   configuration files to your MONITORING Logstash config folder.
-7. Add the pipeline definitions to the pipelines.yml file in the Logstash configuration folder.
-   You can copy it from the provided example file pipeline_monitoring.yml.
-8. Run the Logstash.
-   You can check if all operational data exists by running the cat indices request from the Kibana “Dev Tools”.
-   **Note: The dbeast-es-shards* indices can appear after 5 minutes! If you do not see the dbeast-logstash-logs-*** index,
-   it means that the path, that you defined for the Logstash logs is incorrect, or the Logstash did not catch the
-   pipeline.
-
-
-   ```GET _cat/indices/dbeast*```
-
-
-![./img/overview/CheckIsOperationalIndicesCreated.jpg](./img/installation_guide/CheckIsOperationalIndicesCreated.jpg)
+For the configuration files generation, use the [Add new cluster](./img/installation_guide/AddNewCluster) dashboard.
 
 # Beats setup
 
@@ -156,59 +111,3 @@ processors:
     fields:
       cluster.id: <CLUSTER_ID>
 ```
-
-You can use "dbeast-mon user" as a elasticsearch output credentials
-
-# Grafana configuration
-
-## Grafana folders
-   - For the Linux package manager users (yum, apt): Configuration folder - /etc/grafana Plugins folder -
-   /var/lib/grafana/plugins
-   - For the Linux users from zip file Configuration folder - <GRAFANA_DIR>/config Plugins folder - <GRAFANA_DIR>
-   /data/plugins
-   - For Windows user Configuration folder - <GRAFANA_DIR>\config Plugins folder - <GRAFANA_DIR>\data\plugins
-   **Note: Replace the "<GRAFANA_DIR>" with the actual directory where Grafana is installed on your system.
-##  Grafana setup
-
-1. Install Grafana or use an existing one. The application has been tested with Grafana versions 9.4 to 9.10. 
-   Grafana installation guide can be found in the following link:
-
-   https://grafana.com/docs/grafana/latest/setup-grafana/installation/
-
-   The plugin in beta version doesn't have a signature, therefore you should change Grafana to the development mode or
-   define it to allow plugins in the plugins list. Both options are located in the grafana.ini file that can be found in
-   the Grafana configuration folder.
-
-    ![./img/overview/GrafanaChangeToDev.jpg](./img/installation_guide/GrafanaChangeToDev.jpg)
-
-2. Set up the navigation in Grafana. Go to the **_grafana.ini file > feature_toggles_** part and add the following:
-
-   [feature_toggles]
-
-   topnav = false
-
-   ![./img/overview/GrafanaSetupTopNav.jpg](./img/installation_guide/GrafanaSetupTopNav.jpg)
-
-3. Restart Grafana.
-4. If you do not have the "JSON API datasource" plugin (marcusolsson-json-datasource) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?tab=installation)
-
-5. If you do not have the "Business Text" ("Dynamic Text") plugin(a marcusolsson-dynamictext-panel) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation](https://grafana.com/grafana/plugins/marcusolsson-dynamictext-panel/?tab=installation)
-
-6. If you do not have the "Business Satellite" ( old name "Grafana HTTP API") plugin(a volkovlabs-grapi-datasource) installed in Grafana, you can install it using the following link:
-   [https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview](https://grafana.com/grafana/plugins/volkovlabs-grapi-datasource/?tab=overview)
-
-7. Copy and extract the **_dbeast-dbeastmonitor-app-<VERSION>.zip_** or, for Linux users, **_dbeast-dbeastmonitor-app-<VERSION>.tar.gz_** files into the Grafana plugins folder.
-8. Restart Grafana:
-9. In the Grafana Plugins page, there are two new plugins:
-
-    ![./img/overview/GrafanaPlugins.jpg](./img/installation_guide/GrafanaPlugins.jpg)
-
-    Enter the “Dbeast monitor” plugin page and enable it.
-    
-    ![./img/overview/GrafanaEnablePluginPage.jpg](./img/installation_guide/GrafanaEnablePluginPage.jpg)
-
-
-
-

@@ -3,6 +3,7 @@ DBeast monitor home page
 
 - [Overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Home)
 
+- [Installation Instructions - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions-Container-Version)
 - [Installation Instructions - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions)
   * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#installation-files)
   * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#elasticsearch-configuration)
@@ -10,10 +11,9 @@ DBeast monitor home page
   * [Beats setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#beats-setup)
   * [Backend setup](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#backend-setup)
   * [Grafana configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#grafana-configuration)
-- [Installation Instructions - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions-Container-Version)
   
-- [Add new cluster - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 - [Add new cluster - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewClusterContainerVersion)
+- [Add new cluster - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/AddNewCluster)
 
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
   * [Cluster monitoring](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#cluster-monitoring-dashboard)
