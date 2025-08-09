@@ -1,7 +1,7 @@
 ## Overview
-Welcome to the DBeast Monitor for Elastic Stack – a powerful open-source platform!
+Welcome to the DBeast Monitor for Elastic Stack – a powerful open-source plugin for Grafana!
 
-This platform provides a powerful UI for monitoring, analyzing, and optimizing of your Elastic Stack components - Elasticsearch, Logstash, and Kibana. This application supports the monitoring of one or more clusters. Most of the data used for the analytics is delivered by Beats and Logstash and stored in Elasticsearch. You can use your production Elasticsearch cluster as the data storage, but we strongly recommend using a dedicated monitoring cluster.
+Our plugin provides a powerful UI for monitoring, analyzing, and optimizing of your Elastic Stack components - Elasticsearch, Logstash, and Kibana. This application supports the monitoring of one or more clusters. Most of the data used for the analytics is delivered by Beats and Logstash and stored in Elasticsearch. You can use your production Elasticsearch cluster as the data storage, but we strongly recommend using a dedicated monitoring cluster.
 
 ## Documentation
 This wiki contains additional and more in-depth information on some topics. See the sidebar for listing of all available pages.
@@ -9,10 +9,6 @@ This wiki contains additional and more in-depth information on some topics. See 
 ## Container versions
 
 - [Helm repository](https://github.com/dbeast-co/dbeast-monitor-helm)
-
-## Video guides
-- [How to install "DBeast Monitor"](https://youtu.be/-i_9fsjk_iw?si=MM4R3URVa62Pj-Fd)
-- [How to add a new cluster in the "DBeast Monitor"](https://youtu.be/Ig0peS16uiM)
 
 ## Key features
 DBeast monitor supports monitoring for multiple clusters. Right now, for each cluster, we have the following monitoring options:

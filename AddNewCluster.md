@@ -28,7 +28,7 @@ The OnPrem version contains only the DBeast application plugin. You must manuall
 ### 3. Monitor Cluster Injection Deployment
 
 - For the application to function correctly, it needs to inject several index templates, ILM policies, and indices definitions into your **MONITORING cluster**.
-- This process is performed automatically when clicking the **Deploy** button.
+  This process is performed automatically when clicking the **Deploy** button.
 - **Note**: If the monitoring cluster is already used by other clusters, this step can be skipped.
 
 ---
@@ -51,11 +51,11 @@ The OnPrem version contains only the DBeast application plugin. You must manuall
 
 ---
 
-## **Congratulations – Your Elasticsearch Monitor is Ready to Use!**
+### **Congratulations – Your Elasticsearch Monitor is Ready to Use!**
 
 - You can add additional clusters for monitoring by following the same process.
 
-### Setting Up "Logstash Inject Configuration"
+## Setting Up "Logstash Inject Configuration"
 
 To monitor external Logstash instances, you need to add monitoring pipelines to each Logstash instance. Follow the steps below:
 

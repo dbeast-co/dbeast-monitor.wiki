@@ -1,5 +1,10 @@
 # Upgrade Instructions
 
+## **Version 2.0.0**
+
+### **Important! This version is not backward compatible.**
+You can use the previews version data, but minimal Grafana version is 10.1
+
 ## **Version 1.0.3**
 
 1. Replace the Grafana application with the new version.

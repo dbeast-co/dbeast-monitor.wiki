@@ -42,11 +42,11 @@ Follow these steps to add and configure a cluster in the Grafana DBeast Monitor 
 
 ---
 
-## **Congratulations! Your Monitor is Ready to Use!**
+### **Congratulations! Your Monitor is Ready to Use!**
 
 **You can add more clusters for monitoring similarly.**
 
-### Setting Up "Logstash Inject Configuration"
+## Setting Up "Logstash Inject Configuration"
 
 To monitor external Logstash instances, you need to add monitoring pipelines to each Logstash instance. Follow the steps below:
 

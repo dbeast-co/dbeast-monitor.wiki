@@ -1,5 +1,16 @@
 # DBeast Monitor Release notes
 
+## Version 2.0.0
+
+### **Important! This version is not backward compatible. Minimum Grafana Version updated to the 10.1**
+
+- Features:
+  * [FEAT] Grafana 10+ support #219[#219](https://github.com/dbeast-co/dbeast-monitor/issues/219)
+  * [FEAT] Add queue panels to the thread pools blocks #206[#206](https://github.com/dbeast-co/dbeast-monitor/issues/206)
+
+- Updated dashboards
+  * All dashboards have been updated to align with the new features and compatibility.
+
 ## Version 1.0.3
 
 - Features:
