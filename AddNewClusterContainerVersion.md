@@ -1,5 +1,6 @@
 # Add a new cluster
 
+### **Important! Container version and Helm charts have been temporarily removed (v2+)**
 ## Adding a New Cluster
 Follow these steps to add and configure a cluster in the Grafana DBeast Monitor application.
 

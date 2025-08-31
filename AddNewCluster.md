@@ -44,7 +44,7 @@ The OnPrem version contains only the DBeast application plugin. You must manuall
 3. **Update Pipelines Configuration**
    - Copy the contents of the **_pipelines.yml_** file into the `pipelines.yml` file in your Monitoring Logstash configuration folder.
    - Update the paths in the Logstash configuration to match your folder structure.  
-     ![Update Pipelines Configuration](./img/add_new_cluster/ChangeConfigPathLS.png)
+     ![Update Pipelines Configuration](./img/add_new_cluster/ChangeConfigPath.png)
 
 4. **Restart Logstash (if needed)**
    - Restart Logstash if the `auto.reload` setting is not defined or enabled.
