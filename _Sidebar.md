@@ -5,6 +5,7 @@ DBeast monitor home page
 
 - [Installation Instructions - "Container" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions-Container-Version)
 - [Installation Instructions - "OnPrem" version](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions)
+  * [Online installation](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#online-installation)
   * [Installation files](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#installation-files)
   * [Elasticsearch configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#elasticsearch-configuration)
   * [Logstash configuration](https://github.com/dbeast-co/dbeast-monitor/wiki/Installation-Instructions#logstash-configuration)
@@ -23,6 +24,7 @@ DBeast monitor home page
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
 - [Upgrade Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions)
+  * [Version 2.0.4](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-204)
   * [Version 2.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-200)
   * [Version 1.0.3](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-103)
   * [Version 1.0.2](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-102)
@@ -33,6 +35,7 @@ DBeast monitor home page
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 2.0.4](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-204)
   * [Version 2.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-200)
   * [Version 1.0.3](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-103)
   * [Version 1.0.2](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-102)

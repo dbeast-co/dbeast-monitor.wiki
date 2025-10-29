@@ -1,9 +1,20 @@
 # DBeast Monitor Release notes
 
+## Version 2.0.4
+(2025-10-29)
+
+### **🚀 First Grafana-signed release!**
+**You can now install the plugin directly from the official Grafana plugin catalog.**
+
+- Features:
+  * Full support for Grafana Cloud deployments.
+  * Added admin permission checks for adding and deleting clusters.
+
+
 ## Version 2.0.0
 (2025-08-09)
 
-### **Important! This version is not backward compatible. Minimum Grafana Version updated to the 10.1**
+### **Important! This version is not backward-compatible. Minimum Grafana Version updated to 10.1**
 
 - Features:
   * [FEAT] Grafana 10+ support [#219](https://github.com/dbeast-co/dbeast-monitor/issues/219)
