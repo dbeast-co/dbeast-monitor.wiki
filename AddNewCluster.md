@@ -2,6 +2,22 @@
 
 The OnPrem version contains only the DBeast application plugin. You must manually install and configure Logstash.
 
+### Prerequisites
+
+Elasticsearch clusters privileges:
+- Production cluster:
+  * cluster:monitor
+  * cluster:mange
+  * indices: ".monitoring-*" - "read", "read_cross_cluster"
+  * indices: "*" - "monitor"
+    
+- Monitoring cluster:
+  * cluster:monitor
+  * cluster:mange_index_templates
+  * cluster:mange_ilm
+  * cluster:mange_ingest_pipelines
+  * indices: "dbeast-*", "metricbeat-*", "filebeat-*", ".monitoring-*" - "all"
+
 ### 1. Navigate to "Add New Cluster"
 
 - In the Grafana application menu, click **"Add New Cluster"** to begin the configuration process.  

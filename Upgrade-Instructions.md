@@ -1,5 +1,16 @@
 # Upgrade Instructions
 
+## **Version 2.0.5**
+
+1. Replace the Grafana application with the new version.
+2. Redeploy the following Logstash configuration files to address bug [#231](https://github.com/dbeast-co/dbeast-monitor/issues/231) - Incorrect verification mode definition for Logstash 9+:
+    - **`dbeast-mon-es-enrich_queue-metrics.conf`**
+    - **`dbeast-mon-es-ingest_pipelines-metrics.conf`**
+
+   **Alternative:** Manually update the verification mode in these files by changing:
+    - **From:** `ssl_certificate_verification => false`
+    - **To:** `ssl_verification_mode => none`
+
 ## **Version 2.0.4**
 
 1. Replace the Grafana application with the new version.
