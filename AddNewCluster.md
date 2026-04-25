@@ -10,13 +10,68 @@ Elasticsearch clusters privileges:
   * cluster:mange
   * indices: ".monitoring-*" - "read", "read_cross_cluster"
   * indices: "*" - "monitor"
-    
+    ```
+    PUT /_security/role/dbeast-prod-role
+    {
+      "cluster": [
+        "monitor",
+        "manage"
+      ],
+      "indices": [
+        {
+          "names": [
+            ".monitoring-*"
+          ],
+          "privileges": [
+            "read",
+            "read_cross_cluster"
+          ],
+          "allow_restricted_indices": false
+        },
+        {
+          "names": [
+            "*"
+          ],
+          "privileges": [
+            "monitor"
+          ]
+        }
+      ],
+      "metadata": {
+        "created_by": "DBeast monitor application"
+      }
+    }
+    ```
 - Monitoring cluster:
   * cluster:monitor
   * cluster:mange_index_templates
   * cluster:mange_ilm
   * cluster:mange_ingest_pipelines
   * indices: "dbeast-*", "metricbeat-*", "filebeat-*", ".monitoring-*" - "all"
+    ```
+    PUT /_security/role/dbeast-mon-role
+    {
+      "cluster": [
+        "monitor",
+        "manage_index_templates",
+        "manage_ilm",
+        "manage_ingest_pipelines"
+      ],
+      "indices": [
+        {
+          "names": [
+            "dbeast-*",
+            "metricbeat-*",
+            "filebeat-*",
+            ".monitoring-*"
+          ],
+          "privileges": [
+            "all"
+          ]
+        }
+      ]
+    }
+    ```
 
 ### 1. Navigate to "Add New Cluster"
 
