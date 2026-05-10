@@ -19,11 +19,12 @@ DBeast monitor home page
 - [Dashboards](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards)
   * [Cluster monitoring](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#cluster-monitoring-dashboard)
   * [Index overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-index-patterns-overview)
-  * [Shards overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
+  * [Shard overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#shards-overview-dashboard)
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
 - [Upgrade Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions)
+  * [Version 2.0.6](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-206)
   * [Version 2.0.5](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-205)
   * [Version 2.0.4](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-204)
   * [Version 2.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-200)
@@ -36,6 +37,7 @@ DBeast monitor home page
   * [Version 0.7.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-070)
 
 - [Release notes](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes)
+  * [Version 2.0.6](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-206)
   * [Version 2.0.5](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-205)
   * [Version 2.0.4](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-204)
   * [Version 2.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-200)

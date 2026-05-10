@@ -1,5 +1,8 @@
 # Upgrade Instructions
 
+## **Version 2.0.6**
+1. Replace the Grafana application with the new version.
+
 ## **Version 2.0.5**
 
 1. Replace the Grafana application with the new version.
