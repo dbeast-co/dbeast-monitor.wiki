@@ -1,5 +1,68 @@
 # Upgrade Instructions
 
+## **Version 2.1.0**
+1. Replace the Grafana application with the new version.
+2. Logstash Shards Pipeline Update
+
+If your Elasticsearch cluster contains indices with multiple replicas, you need to update the Logstash **`dbeast-mon-es-shards-stats`** pipeline to prevent duplicate shard statistics from replica shards.
+
+We recently updated the **`dbeast-mon-es-shards-stats`** pipeline. Please apply the update using one of the following methods:
+
+## Option 1 – Replace the Pipeline Configuration
+
+1. Open **Add New Cluster** in DBeast Monitor.
+2. Click **Test**.
+3. Download the **Production Cluster Configuration** package.
+4. In your **Cluster Monitoring Logstash**, replace the existing **`dbeast-mon-es-shards-stats`** pipeline configuration with the downloaded version.
+
+## Option 2 – Manually Update the Pipeline
+
+Open the **`dbeast-mon-es-shards-stats`** pipeline configuration in Logstash and update the **Calculate rates** section.
+
+### Before
+
+```ruby
+# Calculate rates
+
+aggregate {
+  id => "AGGREGATE-Calculate-rates"
+  task_id => "%{[elasticsearch][cluster][id]}:%{[elasticsearch][index][name]}:%{[elasticsearch][shard][number]}:%{[elasticsearch][shard][primary]}"
+  code => "
+     require 'date';
+     #Date in seconds
+     sample_date = Time.now.to_i;
+     event.set('sample_date', sample_date);
+     #Calculate rates
+     if map.key?('last_sample_date')
+       date_diff = ( sample_date - map['last_sample_date'] )
+```
+
+### After
+
+```ruby
+# Calculate rates
+
+aggregate {
+  id => "AGGREGATE-Calculate-rates"
+  task_id => "%{[elasticsearch][cluster][id]}:%{[elasticsearch][index][name]}:%{[elasticsearch][shard][number]}:%{[elasticsearch][shard][primary]}"
+  code => "
+     require 'date';
+     #Date in seconds
+     sample_date = Time.now.to_i;
+     event.set('sample_date', sample_date);
+     #Calculate rates
+     if map.key?('last_sample_date')
+       date_diff = ( sample_date - map['last_sample_date'] )
+
+       #Delete events from multiple replicas in the index
+       if date_diff == 0
+         event.cancel();
+       end
+```
+
+This change prevents Logstash exceptions when an index has multiple replica shards.
+
+
 ## **Version 2.0.6**
 1. Replace the Grafana application with the new version.
 
