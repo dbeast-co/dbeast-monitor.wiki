@@ -1,5 +1,8 @@
 # Upgrade Instructions
 
+## **Version 2.1.1**
+1. Replace the Grafana application with the new version.
+
 ## **Version 2.1.0**
 1. Replace the Grafana application with the new version.
 2. Logstash Shards Pipeline Update

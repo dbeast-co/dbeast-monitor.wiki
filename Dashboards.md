@@ -39,6 +39,8 @@ The Monitor menu contains the list of the links to the monitoring dashboards:
   shard per node ingest/search etc.
 - [Logstash overview](#logstash-overview-dashboard) – The dashboard contains Logstash instances stats overview, such
   as errors in the pipelines per instance or per pipeline, exceptions, etc.
+- [Elasticsearch historical trends analytics](#elasticsearch-historical-trends-analytics-dashboard) – The dashboard for the cluster trends analytics, such as
+  day ingest/search rates, cluster size, index patterns size, etc.
 - ML Jobs Analytics – This dashboard contains the Machine Learning jobs stats, such as memory usage, ML nodes stats,
   etc.
 
@@ -184,6 +186,16 @@ pipeline failures per plugin as well as estimate the pipeline optimal performanc
  
 ![./img/dashboards/LogstashPipelineDashboard.jpg](./img/dashboards/LogstashPipelineDashboard.jpg)
 
+## Elasticsearch historical trends analytics dashboard
+
+This dashboard allows you to view the cluster trends analytics, such as day ingest/search rates, cluster size, etc.
+
+![./img/dashboards/ElasticsearchHistoricalTrendsAnalyticsDashboard.jpg](./img/dashboards/ElasticsearchHistoricalTrendsAnalyticsDashboard.jpg)
+
+
+Index patterns analytics such as index pattern size, index counts per day, etc.
+
+![./img/dashboards/ElasticsearchHistoricalTrendsAnalyticsDashboard-2.jpg](./img/dashboards/ElasticsearchHistoricalTrendsAnalyticsDashboard-2.jpg)
 
 ## Elasticsearch ingest pipelines overview dashboard
 
