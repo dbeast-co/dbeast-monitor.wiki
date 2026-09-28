@@ -68,8 +68,7 @@ This change prevents Logstash exceptions when an index has multiple replica shar
 
 ## **Version 2.0.6**
 1. Replace the Grafana application with the new version.
-
-## **Version 2.0.5**
+ ## **Version 2.0.5**
 
 1. Replace the Grafana application with the new version.
 2. Redeploy the following Logstash configuration files to address bug [#231](https://github.com/dbeast-co/dbeast-monitor/issues/231) - Incorrect verification mode definition for Logstash 9+:
