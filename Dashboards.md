@@ -2,9 +2,7 @@
 
 ## Getting started
 
-We use Grafana as a User Interface and our program is designed as an Application plugin, So, for start click the
-application button on the left sidebar.
-(To start, click the Application button)
+DBeast Monitor runs as an application plugin in Grafana. To get started, select **Application** in the left sidebar.
 
 ### Clusters list dashboard
 

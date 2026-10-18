@@ -2,7 +2,7 @@
 
 ----
 
-[![version: 2.1.1](https://img.shields.io/badge/version-2.1.1-green?style=flat-square)](https://github.com/dbeast-co/dbeast-monitor/releases/latest)
+[![version: 2.1.2](https://img.shields.io/badge/version-2.1.2-green?style=flat-square)](https://github.com/dbeast-co/dbeast-monitor/releases/latest)
 &nbsp;&nbsp;&nbsp; ![Downloads](https://img.shields.io/endpoint?url=https://dbeast-co.github.io/dbeast-monitor/badges/downloads.json)
 &nbsp;&nbsp;&nbsp; [![Buy me a coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-007EC6?style=flat-square)](https://buymeacoffee.com/dbeast.app)
 
@@ -12,7 +12,7 @@
 
 Welcome to the DBeast Monitor for Elastic Stack – an open-source plugin for Grafana!
 
-Our plugin provides a powerful UI for monitoring, analyzing, and optimizing of your Elastic Stack components -
+Our plugin provides a powerful UI for monitoring, analyzing, and optimizing of your Elastic Stack components –
 Elasticsearch, Logstash, and Kibana.
 
 ## Key features
@@ -30,8 +30,8 @@ Elasticsearch, Logstash, and Kibana.
     - **Logstash instances** performance and health
     - **Logstash pipelines** throughput and errors
 3. Helm versions
-    - Currently, there is no Helm charts for the versions 2+
-    - The Helm charts for the previews versions can be found in our [Helm repository](https://github.com/dbeast-co/dbeast-monitor-helm)
+    - Currently, there are no Helm charts for the versions 2+
+    - The Helm charts for the previous versions can be found in our [Helm repository](https://github.com/dbeast-co/dbeast-monitor-helm)
 
 ## Documentation
 
@@ -47,7 +47,7 @@ The project documentation is available on our [wiki](https://github.com/dbeast-c
 ## Requirements
 
 - Grafana: 10.1.0+
-- Logstash: 8.1+
+- Logstash: 8.8+
 - Elasticsearch monitored cluster: 8+ (Elasticsearch 7X - partial support)
 - Elasticsearch monitoring cluster: 8.7+
 
@@ -57,8 +57,9 @@ The project documentation is available on our [wiki](https://github.com/dbeast-c
 1.	Monitored Elastic Stack – Contains all the components of the cluster for monitoring. Right now, we are monitoring the Elasticsearch, Logstash, and Kibana. The Dbeast monitor is a multi-cluster system, therefore you can have more than one Monitored cluster connected to the system.
 2.	Monitoring cluster – Dedicated cluster for storing the required data. You can use your monitored cluster also as a monitoring cluster; therefore, this component is not mandatory but strongly recommended.
 3.	Grafana – Visualization UI application – This is the place for all analytics dashboards.
+
 ## Requirements
-- Grafana 9.5+
+- Grafana 10.1.0+
 - Logstash 8.8+
 - Elasticsearch 8+
 
@@ -76,4 +77,4 @@ Whether you want to contribute code, share ideas, or support the project financi
 📩 Reach out: support@dbeast.co
 
 
-&copy; 2022 - 2025 DBeast. All rights reserved
+&copy; 2022–2026 DBeast. All rights reserved
