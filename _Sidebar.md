@@ -23,6 +23,11 @@ DBeast monitor home page
   * [Logstash overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#logstash-overview-dashboard)
   * [Elasticsearch ingest pipelines overview](https://github.com/dbeast-co/dbeast-monitor/wiki/Dashboards#elasticsearch-ingest-pipelines-overview-dashboard)
 
+- [External API](https://github.com/dbeast-co/dbeast-monitor/wiki/ExternalAPI)
+  * [Calling external API](https://github.com/dbeast-co/dbeast-monitor/wiki/ExternalAPI#calling-the-api)
+  * [Add new cluster API](https://github.com/dbeast-co/dbeast-monitor/wiki/ExternalAPI#add-cluster-api)
+  * [Delete cluster API](https://github.com/dbeast-co/dbeast-monitor/wiki/ExternalAPI#delete-cluster-api)
+
 - [Upgrade Instructions](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions)
   * [Version 2.1.2](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-212)
   * [Version 2.1.1](https://github.com/dbeast-co/dbeast-monitor/wiki/Upgrade-Instructions#version-211)
@@ -40,4 +45,3 @@ DBeast monitor home page
   * [Version 2.0.5](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-205)
   * [Version 2.0.4](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-204)
   * [Version 2.0.0](https://github.com/dbeast-co/dbeast-monitor/wiki/Release-Notes#version-200)
-
