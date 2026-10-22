@@ -1,14 +1,17 @@
 # Upgrade Instructions
 
 ## **Version 2.1.2**
-1. Replace the Grafana application with the new version.
+1. Replace the "DBeast monitor" application plugin with the new version.
+2. Re-enable the plugin on Grafana's **Plugins** page.
 
 ## **Version 2.1.1**
-1. Replace the Grafana application with the new version.
+1. Replace the "DBeast monitor" application plugin with the new version.
+2. Re-enable the plugin on Grafana's **Plugins** page.
 
 ## **Version 2.1.0**
-1. Replace the Grafana application with the new version.
-2. Logstash Shards Pipeline Update
+1. Replace the "DBeast monitor" application plugin with the new version.
+2. Re-enable the plugin on Grafana's **Plugins** page.
+3. Logstash Shards Pipeline Update
 
 If your Elasticsearch cluster contains indices with multiple replicas, you need to update the Logstash **`dbeast-mon-es-shards-stats`** pipeline to prevent duplicate shard statistics from replica shards.
 
